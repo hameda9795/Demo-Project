@@ -233,15 +233,20 @@ export default function TuinblogPage() {
                 direct in uw inbox.
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                <input
-                  type="email"
-                  placeholder="Uw emailadres"
-                  className="flex-1 px-5 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:border-green-400"
-                />
-                <button className="px-6 py-3 bg-green-600 text-white rounded-full font-medium hover:bg-green-500 transition-colors">
-                  Inschrijven
-                </button>
+              <div role="group" aria-label="Nieuwsbrief">
+                <p id="demo-form-nieuwsbrief" className="mb-4 text-sm font-medium text-white">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-nieuwsbrief" className="min-w-0 flex flex-col sm:flex-row gap-3 max-w-md mx-auto opacity-60">
+                  <input
+                    type="email"
+                    placeholder="Uw emailadres"
+                    className="flex-1 px-5 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:border-green-400"
+                  />
+                  <button className="px-6 py-3 bg-green-600 text-white rounded-full font-medium hover:bg-green-500 transition-colors">
+                    Inschrijven
+                  </button>
+                </fieldset>
               </div>
               <p className="text-white/50 text-xs mt-4">
                 Uitschrijven kan op elk moment. DEMO - Geen echte nieuwsbrief.

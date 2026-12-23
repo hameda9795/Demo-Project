@@ -10,16 +10,6 @@ export default function GuestbookSection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
   const [formData, setFormData] = useState({ name: '', message: '' })
-  const [submitted, setSubmitted] = useState(false)
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setSubmitted(true)
-    setTimeout(() => {
-      setSubmitted(false)
-      setFormData({ name: '', message: '' })
-    }, 3000)
-  }
 
   return (
     <section className="py-20 lg:py-28 bg-soft-linen relative overflow-hidden">
@@ -112,22 +102,11 @@ export default function GuestbookSection() {
             </h3>
           </div>
 
-          {submitted ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="text-center py-8"
-            >
-              <div className="w-16 h-16 bg-fresh-sage/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Send className="w-8 h-8 text-fresh-sage" />
-              </div>
-              <h4 className="font-medium text-coffee-brown mb-2">Bericht verstuurd!</h4>
-              <p className="text-sm text-coffee-brown/70">
-                Bedankt voor je bericht. We nemen zo snel mogelijk contact op.
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-gastenboek" className="mb-4 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
               </p>
-            </motion.div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+              <fieldset disabled aria-describedby="demo-form-gastenboek" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-coffee-brown mb-2">
                   Je naam
@@ -166,8 +145,8 @@ export default function GuestbookSection() {
               <p className="text-xs text-coffee-brown/50 text-center">
                 Dit is een demo formulier. In productie wordt dit een echt contactformulier.
               </p>
+              </fieldset>
             </form>
-          )}
         </motion.div>
       </div>
     </section>

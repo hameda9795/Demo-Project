@@ -140,7 +140,11 @@ export default function ContactPage() {
                 Vul het formulier in en wij nemen zo snel mogelijk contact met u op.
               </p>
 
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <form onSubmit={(e) => e.preventDefault()}>
+                <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -217,6 +221,7 @@ export default function ContactPage() {
                   <Send className="w-5 h-5" />
                   Verstuur bericht (DEMO)
                 </button>
+                </fieldset>
               </form>
             </motion.div>
           </div>

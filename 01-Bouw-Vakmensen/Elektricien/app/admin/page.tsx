@@ -55,17 +55,6 @@ export default function AdminPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
-  const [error, setError] = useState("")
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (username === "demo" && password === "demo123") {
-      setIsLoggedIn(true)
-      setError("")
-    } else {
-      setError("Ongeldige inloggegevens. Gebruik demo / demo123")
-    }
-  }
 
   if (!isLoggedIn) {
     return (
@@ -88,7 +77,11 @@ export default function AdminPage() {
               <p className="text-gray-400 mt-2">Stroom & Veiligheid Elektro</p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-login" className="mb-4 text-sm font-medium text-white">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <label className="block text-sm font-medium text-gray-400 mb-1">Gebruikersnaam</label>
                 <input
@@ -110,16 +103,6 @@ export default function AdminPage() {
                 />
               </div>
               
-              {error && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-3 bg-red-900/30 border border-red-600/30 rounded-lg text-red-400 text-sm"
-                >
-                  {error}
-                </motion.div>
-              )}
-
               <button
                 type="submit"
                 className="w-full py-3 bg-electric-600 hover:bg-electric-700 text-white font-bold rounded-lg transition-colors flex items-center justify-center gap-2"
@@ -127,7 +110,15 @@ export default function AdminPage() {
                 <User className="w-5 h-5" />
                 Inloggen
               </button>
+              </fieldset>
             </form>
+            <button
+              type="button"
+              onClick={() => setIsLoggedIn(true)}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity text-white"
+            >
+              Demo bekijken
+            </button>
 
             <p className="text-center text-gray-500 text-sm mt-6">
               Demo login: <span className="text-electric-400">demo / demo123</span>
@@ -141,7 +132,7 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen bg-circuit-dark">
       {/* Top Navigation */}
-      <header className="bg-circuit-dark border-b border-electric-800 sticky top-8 z-30">
+      <header className="bg-circuit-dark border-b border-electric-800 sticky top-0 z-30">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">

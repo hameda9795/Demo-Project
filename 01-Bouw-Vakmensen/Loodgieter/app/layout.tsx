@@ -44,6 +44,11 @@ export default function RootLayout({
   return (
     <html lang="nl" className={`${outfit.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-off-white">
+        <div className="[body:has(header.fixed)_&]:pt-[120px]">
+          <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-deep-navy text-white">
+            Dit is een demowebsite van TechSolutionsUtrecht. Van Dijk Loodgieters is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+          </p>
+        </div>
         {children}
       </body>
     </html>

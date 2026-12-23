@@ -34,6 +34,11 @@ export default function RootLayout({
       <body className={`${inter.variable} ${dmSerif.variable} font-sans antialiased`}>
         <Navigation />
         <main className="pt-20">
+          <div className="pt-11 lg:pt-0">
+            <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-forest-900 text-white">
+              Dit is een demowebsite van TechSolutionsUtrecht. Groen & Tuin Architectuur is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+            </p>
+          </div>
           {children}
         </main>
         <Footer />

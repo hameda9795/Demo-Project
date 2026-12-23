@@ -270,11 +270,16 @@ export default function MenuPage() {
             {/* Special Requests */}
             <div>
               <h4 className="font-bold text-espresso-900 mb-3">Opmerkingen</h4>
-              <textarea
-                placeholder="Bijv. extra heet, minder suiker..."
-                className="w-full p-4 border-2 border-espresso-200 rounded-xl resize-none focus:border-amber-500 focus:outline-none"
-                rows={3}
-              />
+              <p id="demo-form-opmerking" className="mb-2 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-opmerking" className="min-w-0 opacity-60">
+                <textarea
+                  placeholder="Bijv. extra heet, minder suiker..."
+                  className="w-full p-4 border-2 border-espresso-200 rounded-xl resize-none focus:border-amber-500 focus:outline-none"
+                  rows={3}
+                />
+              </fieldset>
             </div>
 
             {/* Add to Cart Button */}

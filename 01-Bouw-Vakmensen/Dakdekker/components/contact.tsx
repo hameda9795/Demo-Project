@@ -8,7 +8,6 @@
 
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,7 +18,6 @@ import {
   MapPin, 
   Clock, 
   Send, 
-  CheckCircle,
   AlertCircle 
 } from "lucide-react";
 import { companyInfo, serviceAreas } from "@/lib/utils";
@@ -41,22 +39,13 @@ const contactSchema = z.object({
 type ContactFormData = z.infer<typeof contactSchema>;
 
 export function Contact() {
-  const [isSubmitted, setIsSubmitted] = useState(false);
   
   const {
     register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   });
-
-  const onSubmit = async (data: ContactFormData) => {
-    // Simulate form submission
-    console.log("Form data:", data);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsSubmitted(true);
-  };
 
   return (
     <section id="contact" className="py-24 bg-storm-gray">
@@ -159,30 +148,11 @@ export function Contact() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <div className="bg-white rounded-3xl p-8 md:p-10">
-              {isSubmitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="text-center py-12"
-                >
-                  <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle className="w-10 h-10 text-green-600" />
-                  </div>
-                  <h3 className="font-heading text-2xl font-bold text-storm-gray mb-4">
-                    Bedankt voor uw aanvraag!
-                  </h3>
-                  <p className="text-storm-gray/70 mb-6">
-                    Wij hebben uw bericht ontvangen en nemen binnen 24 uur contact met u op.
+                <form onSubmit={(e) => e.preventDefault()}>
+                  <p id="demo-form-contact" className="mb-4 text-sm font-medium text-storm-gray">
+                    Dit formulier is een voorbeeld en verstuurt niets.
                   </p>
-                  <button
-                    onClick={() => setIsSubmitted(false)}
-                    className="text-safety-orange font-semibold hover:underline"
-                  >
-                    Nieuwe aanvraag versturen
-                  </button>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                  <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                   <div className="grid md:grid-cols-2 gap-6">
                     {/* Name */}
                     <div>
@@ -347,29 +317,17 @@ export function Contact() {
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    disabled={isSubmitting}
                     className="w-full btn-tile disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <span className="flex items-center justify-center gap-2">
-                      {isSubmitting ? (
-                        <>
-                          <motion.div
-                            animate={{ rotate: 360 }}
-                            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                            className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
-                          />
-                          Versturen...
-                        </>
-                      ) : (
                         <>
                           <Send className="w-5 h-5" />
                           Verstuur aanvraag
                         </>
-                      )}
                     </span>
                   </button>
+                  </fieldset>
                 </form>
-              )}
             </div>
           </motion.div>
         </div>

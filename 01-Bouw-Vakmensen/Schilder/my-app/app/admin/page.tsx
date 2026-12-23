@@ -11,18 +11,7 @@ import Link from 'next/link'
 export default function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [formData, setFormData] = useState({ username: '', password: '' })
-  const [error, setError] = useState('')
   const [isLoggedIn, setIsLoggedIn] = useState(false)
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (formData.username === 'demo' && formData.password === 'demo123') {
-      setIsLoggedIn(true)
-      setError('')
-    } else {
-      setError('Ongeldige inloggegevens. Gebruik: demo / demo123')
-    }
-  }
 
   if (isLoggedIn) {
     return (
@@ -51,9 +40,9 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center p-4">
+    <div className="relative min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center p-4">
       {/* DEMO Warning Banner */}
-      <div className="fixed top-16 left-0 right-0 bg-red-500 text-white py-2 px-4 text-center z-40">
+      <div className="absolute top-0 left-0 right-0 bg-red-500 text-white py-2 px-4 text-center z-10">
         <div className="flex items-center justify-center gap-2">
           <AlertTriangle className="w-4 h-4" />
           <span className="text-sm font-medium">⚠️ DEMO - Admin toegang: demo / demo123</span>
@@ -86,13 +75,11 @@ export default function AdminLoginPage() {
             </div>
           </div>
 
-          {error && (
-            <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm">
-              {error}
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-login" className="mb-4 text-sm font-medium">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Gebruikersnaam
@@ -134,7 +121,15 @@ export default function AdminLoginPage() {
             >
               Inloggen
             </button>
+            </fieldset>
           </form>
+          <button
+            type="button"
+            onClick={() => setIsLoggedIn(true)}
+            className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+          >
+            Demo bekijken
+          </button>
 
           <div className="mt-6 pt-6 border-t border-gray-100 text-center">
             <p className="text-sm text-gray-500">

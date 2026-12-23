@@ -21,8 +21,6 @@ import {
 } from 'lucide-react'
 
 // Demo login credentials
-const DEMO_USERNAME = 'demo'
-const DEMO_PASSWORD = 'demo123'
 
 const projectStages = [
   { id: 'offerte', label: 'Offerte', color: 'bg-blue-500' },
@@ -52,18 +50,7 @@ export default function AdminPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const [loginError, setLoginError] = useState('')
   const [activeTab, setActiveTab] = useState('dashboard')
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (username === DEMO_USERNAME && password === DEMO_PASSWORD) {
-      setIsLoggedIn(true)
-      setLoginError('')
-    } else {
-      setLoginError('Ongeldige inloggegevens. Gebruik demo/demo123')
-    }
-  }
 
   if (!isLoggedIn) {
     return (
@@ -88,7 +75,11 @@ export default function AdminPage() {
               <p className="text-stone-500">Perfect Stucwerk (DEMO)</p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-login" className="mb-4 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <label className="block text-sm font-medium text-stone-700 mb-2">
                   Gebruikersnaam
@@ -115,9 +106,6 @@ export default function AdminPage() {
                   placeholder="demo123"
                 />
               </div>
-              {loginError && (
-                <p className="text-red-600 text-sm">{loginError}</p>
-              )}
               <button
                 type="submit"
                 className="w-full py-3 bg-stone-800 text-white rounded-xl font-medium
@@ -125,7 +113,15 @@ export default function AdminPage() {
               >
                 Inloggen
               </button>
+              </fieldset>
             </form>
+            <button
+              type="button"
+              onClick={() => setIsLoggedIn(true)}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+            >
+              Demo bekijken
+            </button>
           </div>
         </motion.div>
       </div>

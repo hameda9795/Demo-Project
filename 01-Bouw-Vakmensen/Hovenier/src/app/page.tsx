@@ -6,7 +6,6 @@ import { EcoCalculator } from "@/components/sections/EcoCalculator";
 import { ProjectGallery } from "@/components/sections/ProjectGallery";
 import { PlantDatabase } from "@/components/sections/PlantDatabase";
 import { Services } from "@/components/sections/Services";
-import { DemoBadge } from "@/components/DemoBadge";
 import Link from "next/link";
 import { ArrowRight, Leaf, Phone, Mail, MapPin } from "lucide-react";
 import { demoContact } from "@/lib/utils";
@@ -14,9 +13,6 @@ import { demoContact } from "@/lib/utils";
 export default function Home() {
   return (
     <>
-      {/* Demo Banner */}
-      <DemoBadge variant="banner" />
-
       {/* Hero */}
       <Hero />
 

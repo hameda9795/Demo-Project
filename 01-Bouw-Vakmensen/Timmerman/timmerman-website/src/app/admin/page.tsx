@@ -28,7 +28,7 @@ import {
   Check,
   X
 } from "lucide-react";
-import { ADMIN_CREDENTIALS, WOOD_STOCK } from "@/lib/data";
+import { WOOD_STOCK } from "@/lib/data";
 
 // Navigation items
 const NAV_ITEMS = [
@@ -50,20 +50,8 @@ const DASHBOARD_STATS = {
 export default function AdminPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [credentials, setCredentials] = useState({ username: "demo", password: "demo123" });
-  const [loginError, setLoginError] = useState("");
   const [activeTab, setActiveTab] = useState("dashboard");
   const [showQuoteGenerator, setShowQuoteGenerator] = useState(false);
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (credentials.username === ADMIN_CREDENTIALS.username && 
-        credentials.password === ADMIN_CREDENTIALS.password) {
-      setIsLoggedIn(true);
-      setLoginError("");
-    } else {
-      setLoginError("Ongeldige inloggegevens");
-    }
-  };
 
   if (!isLoggedIn) {
     return (
@@ -109,7 +97,11 @@ export default function AdminPage() {
               </p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-login" className="mb-4 text-sm font-medium text-white">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <label className="block text-sm font-medium text-[#F5F5DC]/80 mb-2">
                   Gebruikersnaam
@@ -133,17 +125,21 @@ export default function AdminPage() {
                 />
               </div>
 
-              {loginError && (
-                <p className="text-red-400 text-sm">{loginError}</p>
-              )}
-
               <button
                 type="submit"
                 className="w-full py-3 bg-gradient-to-r from-[#8B5A2B] to-[#D4AF37] text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
               >
                 Inloggen
               </button>
+              </fieldset>
             </form>
+            <button
+              type="button"
+              onClick={() => setIsLoggedIn(true)}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity text-white"
+            >
+              Demo bekijken
+            </button>
 
             <p className="text-center text-[#F5F5DC]/40 text-xs mt-6">
               DEMO: Gebruik demo / demo123

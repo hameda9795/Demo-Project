@@ -39,6 +39,9 @@ export default function RootLayout({
   return (
     <html lang="nl" className={`${lora.variable} ${nunito.variable}`}>
       <body className="font-nunito bg-creamy-egg text-coffee-brown antialiased">
+        <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-coffee-brown text-white">
+          Dit is een demowebsite van TechSolutionsUtrecht. Het Kleine Paradijs is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+        </p>
         <Header />
         <main>{children}</main>
         <Footer />
