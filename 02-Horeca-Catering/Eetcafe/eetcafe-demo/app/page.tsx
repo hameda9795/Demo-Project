@@ -1054,10 +1054,6 @@ export default function EetcafePage() {
                 Reservering aanvragen
               </button>
             </form>
-
-            <p className="mt-6 text-center text-sm text-eetcafe-charcoal/50">
-              Of bel direct: <a href="tel:+31623434286" className="text-eetcafe-teal hover:underline">+31 6 23434286</a>
-            </p>
           </div>
         </div>
       </section>
@@ -1078,20 +1074,10 @@ export default function EetcafePage() {
               
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
-                  <MapPin className="w-5 h-5 text-eetcafe-orange mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-medium">Adres</p>
-                    <p className="text-white/70">Utrecht 3553 CW</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
                   <Phone className="w-5 h-5 text-eetcafe-orange mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-medium">Telefoon</p>
-                    <a href="tel:+31623434286" className="text-white/70 hover:text-eetcafe-orange transition-colors">
-                      +31 6 23434286
-                    </a>
+                    <p className="text-white/70">Hier komt jouw telefoonnummer</p>
                   </div>
                 </div>
 
@@ -1099,9 +1085,7 @@ export default function EetcafePage() {
                   <Mail className="w-5 h-5 text-eetcafe-orange mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-medium">Email</p>
-                    <a href="mailto:info@techsolutionsutrecht.nl" className="text-white/70 hover:text-eetcafe-orange transition-colors">
-                      info@techsolutionsutrecht.nl
-                    </a>
+                    <p className="text-white/70">Hier komt jouw e-mailadres</p>
                   </div>
                 </div>
 
@@ -1120,7 +1104,6 @@ export default function EetcafePage() {
               <div className="aspect-square bg-eetcafe-teal/20 border-4 border-white/10 flex items-center justify-center">
                 <div className="text-center p-8">
                   <MapPin className="w-12 h-12 text-eetcafe-orange mx-auto mb-4" />
-                  <p className="text-white/70">Utrecht 3553 CW</p>
                   <p className="text-sm text-white/50 mt-2">Nederland</p>
                 </div>
               </div>
@@ -1138,10 +1121,6 @@ export default function EetcafePage() {
             Deze website is een demonstratieversie. Alle intellectuele eigendomsrechten en inhoud behoren toe aan TechSolutionsUtrecht.
           </p>
           <p className="text-white/60 text-sm text-center mt-4">
-            Adres: Utrecht 3553 CW<br />
-            Tel: +31 6 23434286<br />
-            Email: info@techsolutionsutrecht.nl<br />
-            KvK: 99202301<br />
             Site: techsolutiosutrecht.nl
           </p>
         </div>

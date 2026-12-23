@@ -1144,15 +1144,6 @@ export default function HotelPage() {
               <div className="space-y-4 mb-8">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-teal/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-teal" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Adres</p>
-                    <p className="text-charcoal/70">Utrecht 3553 CW</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-teal/10 rounded-full flex items-center justify-center flex-shrink-0">
                     <Clock className="w-5 h-5 text-teal" />
                   </div>
                   <div>
@@ -1294,20 +1285,14 @@ export default function HotelPage() {
                 aandacht voor detail en een passie voor gastvrijheid.
               </p>
               <div className="flex flex-wrap gap-4">
-                <a
-                  href="tel:+31623434286"
-                  className="flex items-center gap-2 text-sm text-white/80 hover:text-teal transition-colors min-h-[48px] px-3 py-2"
-                >
+                <span className="flex items-center gap-2 text-sm text-white/80 min-h-[48px] px-3 py-2">
                   <Phone className="w-4 h-4" />
-                  +31 6 23434286
-                </a>
-                <a
-                  href="mailto:info@techsolutionsutrecht.nl"
-                  className="flex items-center gap-2 text-sm text-white/80 hover:text-teal transition-colors min-h-[48px] px-3 py-2"
-                >
+                  Hier komt jouw telefoonnummer
+                </span>
+                <span className="flex items-center gap-2 text-sm text-white/80 min-h-[48px] px-3 py-2">
                   <Mail className="w-4 h-4" />
-                  info@techsolutionsutrecht.nl
-                </a>
+                  Hier komt jouw e-mailadres
+                </span>
               </div>
             </div>
 
@@ -1331,8 +1316,6 @@ export default function HotelPage() {
             <div>
               <h4 className="font-medium mb-4 text-teal">Contact</h4>
               <div className="space-y-2 text-sm text-white/60">
-                <p>Utrecht 3553 CW</p>
-                <p>KvK: 99202301</p>
                 <p>
                   <a
                     href="https://techsolutionsutrecht.nl"
@@ -1351,8 +1334,7 @@ export default function HotelPage() {
           <div className="mt-12 pt-8 border-t border-white/10">
             <p className="text-xs text-white/40 leading-relaxed max-w-3xl">
               Deze website is een demonstratieversie. Alle intellectuele eigendomsrechten
-              en inhoud behoren toe aan TechSolutionsUtrecht. Adres: Utrecht 3553 CW.
-              Tel: +31 6 23434286. Email: info@techsolutionsutrecht.nl. KvK: 99202301.
+              en inhoud behoren toe aan TechSolutionsUtrecht.
               Site: techsolutiosutrecht.nl
             </p>
           </div>
