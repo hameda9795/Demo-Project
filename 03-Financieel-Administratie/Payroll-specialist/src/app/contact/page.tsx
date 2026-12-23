@@ -17,8 +17,8 @@ import {
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle } from "lucide-react";
 
 const contactInfo = [
-  { icon: Mail, title: "E-mail", content: "info@techsolutionsutrecht.nl", href: "mailto:info@techsolutionsutrecht.nl" },
-  { icon: Phone, title: "Telefoon", content: "+31 30 987 6543", href: "tel:+31309876543" },
+  { icon: Mail, title: "E-mail", content: "Hier komt jouw e-mailadres" },
+  { icon: Phone, title: "Telefoon", content: "Hier komt jouw telefoonnummer" },
   { icon: MapPin, title: "Adres", content: "Croeselaan 125, 3521 BC Utrecht", href: "#" },
   { icon: Clock, title: "Openingstijden", content: "Ma-Vr: 08:30 - 17:30", href: "#" },
 ];
@@ -82,19 +82,28 @@ export default function ContactPage() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="space-y-4">
-            {contactInfo.map((info) => (
-              <Card key={info.title} className="glass border-white/20 hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <a href={info.href} className="flex items-start gap-4">
+            {contactInfo.map((info) => {
+              const details = (
+                <>
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary flex-shrink-0"><info.icon className="w-6 h-6" /></div>
                     <div>
                       <h4 className="font-semibold text-slate-900 mb-1">{info.title}</h4>
                       <p className="text-slate-600">{info.content}</p>
                     </div>
-                  </a>
-                </CardContent>
-              </Card>
-            ))}
+                </>
+              );
+              return (
+                <Card key={info.title} className="glass border-white/20 hover:shadow-lg transition-shadow">
+                  <CardContent className="p-6">
+                    {info.href ? (
+                      <a href={info.href} className="flex items-start gap-4">{details}</a>
+                    ) : (
+                      <div className="flex items-start gap-4">{details}</div>
+                    )}
+                  </CardContent>
+                </Card>
+              );
+            })}
             <Card className="overflow-hidden">
               <div className="h-48 bg-slate-200 flex items-center justify-center">
                 <div className="text-center text-slate-500"><MapPin className="w-8 h-8 mx-auto mb-2" /><p className="text-sm">Croeselaan 125</p><p className="text-sm">3521 BC Utrecht</p></div>

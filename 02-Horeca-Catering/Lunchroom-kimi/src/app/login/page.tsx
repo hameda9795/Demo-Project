@@ -75,7 +75,7 @@ export default function LoginPage() {
           {/* Demo Credentials */}
           <div className="bg-cream p-4 mt-6 border-l-4 border-accent">
             <p className="text-sm"><strong className="text-accent">Demo inloggegevens:</strong></p>
-            <p className="text-sm">Gebruikersnaam: <code>demo@delunchkamer.nl</code></p>
+            <p className="text-sm">Gebruikersnaam: <code>demo@example.com</code></p>
             <p className="text-sm">Wachtwoord: <code>demo123</code></p>
           </div>
 

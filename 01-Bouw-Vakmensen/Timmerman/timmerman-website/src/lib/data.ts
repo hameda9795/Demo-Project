@@ -25,8 +25,8 @@ import {
  * All contact details clearly marked as DEMO/Voorbeeld
  */
 export const CONTACT_INFO: ContactInfo = {
-  phone: "030-1234567 (DEMO - Voorbeeld)",
-  email: "info@demo-timmerman.nl (DEMO)",
+  phone: "Hier komt jouw telefoonnummer",
+  email: "Hier komt jouw e-mailadres",
   address: "DEMO Houtstraat 45, 1234 AB Utrecht (Voorbeeldadres)",
   kvk: "12345678 (DEMO nummer)",
   btw: "NL001234567B01 (Voorbeeld)",

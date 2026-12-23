@@ -108,13 +108,10 @@ export function SideNavigation() {
 
       {/* Contact Info - Desktop only */}
       <div className="hidden xl:block p-4 border-t border-white/10">
-        <a
-          href="tel:+31301234567"
-          className="flex items-center gap-2 text-white/60 hover:text-safety transition-colors text-sm"
-        >
+        <div className="flex items-center gap-2 text-white/60 text-sm">
           <Phone size={16} />
-          <span>030 - 123 4567</span>
-        </a>
+          <span>Hier komt jouw telefoonnummer</span>
+        </div>
       </div>
     </motion.aside>
   )

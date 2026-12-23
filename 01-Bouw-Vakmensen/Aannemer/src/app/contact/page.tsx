@@ -113,9 +113,9 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-heading font-bold text-navy mb-1">Telefoon</h3>
-                    <a href="tel:+31301234567" className="text-concrete hover:text-safety transition-colors">
-                      030 - 123 4567
-                    </a>
+                    <p className="text-concrete">
+                      Hier komt jouw telefoonnummer
+                    </p>
                     <p className="text-sm text-concrete mt-1">Maandag t/m vrijdag 8:00 - 17:00</p>
                   </div>
                 </div>
@@ -126,9 +126,9 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-heading font-bold text-navy mb-1">E-mail</h3>
-                    <a href="mailto:info@vandenberg.nl" className="text-concrete hover:text-safety transition-colors">
-                      info@vandenberg.nl
-                    </a>
+                    <p className="text-concrete">
+                      Hier komt jouw e-mailadres
+                    </p>
                   </div>
                 </div>
 

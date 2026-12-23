@@ -7,13 +7,13 @@ const contactInfo = [
   {
     icon: Phone,
     label: 'Telefoon (DEMO)',
-    value: '020-123 4567',
+    value: 'Hier komt jouw telefoonnummer',
     subtext: 'Ma-Vr 08:00-17:00',
   },
   {
     icon: Mail,
     label: 'Email (DEMO)',
-    value: 'info@demo-stukadoor.nl',
+    value: 'Hier komt jouw e-mailadres',
     subtext: 'Reactie binnen 24 uur',
   },
   {

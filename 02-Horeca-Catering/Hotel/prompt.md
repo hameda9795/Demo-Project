@@ -36,10 +36,6 @@ Show "🔒 Demo" badge in header.
 ### 2. FOOTER (Exact info only)
 "Deze website is een demonstratieversie. Alle intellectuele eigendomsrechten en inhoud behoren toe aan TechSolutionsUtrecht.
 
-Adres: Utrecht 3553 CW
-Tel: +31 6 23434286
-Email: info@techsolutionsutrecht.nl
-KvK: 99202301
 Site: techsolutiosutrecht.nl"
 
 ### 3. FLOATING CTA BUTTON (All pages)
@@ -50,9 +46,6 @@ Link: https://techsolutionsutrecht.nl/contact (target="_blank").
 
 ### 4. DEMO DATA
 - Hotel Name: "Hotel Demo Utrecht (DEMO)"
-- Phone: "+31 6 23434286"
-- Email: "info@techsolutionsutrecht.nl"
-- Address: "Utrecht 3553 CW"
 
 ## CONTENT STRUCTURE:
 1. Hero: Full-width image with overlaid asymmetric text (H1: "Uw verblijf in Utrecht").

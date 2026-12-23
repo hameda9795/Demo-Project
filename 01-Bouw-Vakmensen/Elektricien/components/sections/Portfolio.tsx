@@ -191,15 +191,10 @@ export default function Portfolio() {
           viewport={{ once: true }}
           className="text-center mt-12"
         >
-          <motion.a
-            href="tel:020-1234567"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 bg-electric-600 hover:bg-electric-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors"
-          >
+          <div className="inline-flex items-center justify-center gap-2 text-white font-semibold">
             <Zap className="w-5 h-5" fill="currentColor" />
-            Start Uw Project (DEMO)
-          </motion.a>
+            Hier komt jouw telefoonnummer
+          </div>
         </motion.div>
       </div>
     </section>

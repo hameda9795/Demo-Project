@@ -3,8 +3,8 @@ You are an expert Next.js 14 developer and UI/UX designer. Create a stunning, hi
 **PROJECT IDENTITY:**
 - Industry: Financieel Administratie / Boekhouder (Accountant)
 - Company Name: "De Betrouwbare Boekhouder Amsterdam" 
-- Demo Email: demo@techsolutionsutrecht.nl
-- Demo Phone: +31 20 123 4567
+- Demo Email: Hier komt jouw e-mailadres
+- Demo Phone: Hier komt jouw telefoonnummer
 - Demo Address: Keizersgracht 123, 1015 CJ Amsterdam
 - Website: www.techsolutionsutrecht.nl
 - Language: Dutch (Nederlands) - use simple B1 level, short sentences, professional but accessible tone

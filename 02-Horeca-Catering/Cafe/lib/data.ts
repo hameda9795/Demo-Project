@@ -9,8 +9,8 @@ import { MenuItem, BlogPost, BusynessStatus, InventoryItem, UserProfile, Order }
 // DEMO CONTACT INFORMATION
 // ============================================
 export const DEMO_CONTACT = {
-  phone: '030-1234567 (DEMO - Voorbeeld)',
-  email: 'hello@demo-goudenboon.nl (DEMO)',
+  phone: 'Hier komt jouw telefoonnummer',
+  email: 'Hier komt jouw e-mailadres',
   address: 'DEMO Oudegracht 45, 3511 AP Utrecht (Voorbeeldadres)',
   kvk: '12345678 (DEMO nummer)',
   disclaimer: 'DIT IS EEN DEMO WEBSITE - Alle gegevens zijn fictief',
@@ -316,7 +316,7 @@ export const DEMO_USER: UserProfile = {
   id: 'user-demo-001',
   name: 'Demo Gebruiker',
   email: 'demo@example.com',
-  phone: '06-12345678',
+  phone: 'Hier komt jouw telefoonnummer',
   favoriteItems: ['koffie-2', 'zoet-1'],
   orderHistory: [],
   loyaltyCard: {
@@ -343,7 +343,7 @@ export const DEMO_ORDERS: Order[] = [
     type: 'pickup',
     status: 'preparing',
     customerName: 'Anna',
-    customerPhone: '06-12345678',
+    customerPhone: 'Hier komt jouw telefoonnummer',
     totalAmount: 12.50,
     createdAt: new Date(Date.now() - 5 * 60000).toISOString(),
     estimatedReadyTime: new Date(Date.now() + 10 * 60000).toISOString(),
@@ -365,7 +365,7 @@ export const DEMO_ORDERS: Order[] = [
     type: 'pickup',
     status: 'ready',
     customerName: 'Pieter',
-    customerPhone: '06-87654321',
+    customerPhone: 'Hier komt jouw telefoonnummer',
     totalAmount: 8.50,
     createdAt: new Date(Date.now() - 15 * 60000).toISOString(),
   },

@@ -60,11 +60,11 @@ export function Footer() {
             <div className="space-y-3 text-sm">
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-sand-400" />
-                <span>020-123 4567 (DEMO - Voorbeeld)</span>
+                <span>Hier komt jouw telefoonnummer</span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-sand-400" />
-                <span>info@demo-stukadoor.nl (DEMO)</span>
+                <span>Hier komt jouw e-mailadres</span>
               </div>
               <div className="flex items-center gap-3">
                 <MapPin className="w-4 h-4 text-sand-400" />

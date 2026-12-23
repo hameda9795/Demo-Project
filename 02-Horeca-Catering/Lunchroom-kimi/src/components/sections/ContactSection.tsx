@@ -50,8 +50,8 @@ export default function ContactSection() {
                 <div>
                   <span className="block text-xs font-semibold tracking-[0.15em] uppercase text-accent mb-xs">Contact</span>
                   <p className="text-base leading-relaxed">
-                    <a href="tel:+31301234567" className="text-primary border-b border-transparent hover:border-accent transition-colors">030 - 123 4567</a><br />
-                    <a href="mailto:hallo@delunchkamer.nl" className="text-primary border-b border-transparent hover:border-accent transition-colors">hallo@delunchkamer.nl</a>
+                    <span className="text-primary">Hier komt jouw telefoonnummer</span><br />
+                    <span className="text-primary">Hier komt jouw e-mailadres</span>
                   </p>
                 </div>
               </ScrollReveal>

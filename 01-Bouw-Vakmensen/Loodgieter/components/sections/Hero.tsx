@@ -158,9 +158,9 @@ export function Hero() {
                 </div>
                 <div>
                   <p className="text-xs text-steel-gray">Spoedhulp nodig?</p>
-                  <a href="tel:010-1234567" className="font-bold text-deep-navy">
-                    010-1234567
-                  </a>
+                  <p className="font-bold text-deep-navy">
+                    Hier komt jouw telefoonnummer
+                  </p>
                 </div>
               </div>
             </motion.div>

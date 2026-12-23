@@ -45,7 +45,7 @@ const appointments: Appointment[] = [
   {
     id: "1",
     customerName: "Familie Jansen",
-    customerPhone: "06-12345678",
+    customerPhone: "Hier komt jouw telefoonnummer",
     customerEmail: "jansen@example.com",
     address: "Dorpsstraat 42, Utrecht",
     date: "2024-02-28",
@@ -58,8 +58,8 @@ const appointments: Appointment[] = [
   {
     id: "2",
     customerName: "De Vries B.V.",
-    customerPhone: "06-87654321",
-    customerEmail: "info@devries.nl",
+    customerPhone: "Hier komt jouw telefoonnummer",
+    customerEmail: "Hier komt jouw e-mailadres",
     address: "Industrieweg 15, Hilversum",
     date: "2024-02-28",
     time: "14:00",
@@ -71,7 +71,7 @@ const appointments: Appointment[] = [
   {
     id: "3",
     customerName: "Mw. Bakker",
-    customerPhone: "06-11223344",
+    customerPhone: "Hier komt jouw telefoonnummer",
     customerEmail: "bakker@example.com",
     address: "Kerkstraat 8, Amersfoort",
     date: "2024-02-29",
@@ -84,7 +84,7 @@ const appointments: Appointment[] = [
   {
     id: "4",
     customerName: "Familie Van den Berg",
-    customerPhone: "06-55667788",
+    customerPhone: "Hier komt jouw telefoonnummer",
     customerEmail: "vandenberg@example.com",
     address: "Hoofdweg 123, Breukelen",
     date: "2024-02-29",
@@ -414,12 +414,10 @@ export default function AdminDashboard() {
 
                       {/* Actions */}
                       <div className="flex items-center gap-2">
-                        <a
-                          href={`tel:${apt.customerPhone}`}
-                          className="p-2 bg-white/10 rounded-lg hover:bg-safety-orange transition-colors"
-                        >
+                        <span className="flex items-center gap-2 text-white/60 text-xs">
                           <Phone className="w-4 h-4 text-white" />
-                        </a>
+                          {apt.customerPhone}
+                        </span>
                         <button className="px-4 py-2 bg-safety-orange text-white text-sm rounded-lg hover:bg-safety-orange/90 transition-colors">
                           Details
                         </button>

@@ -18,9 +18,9 @@ export function formatPhone(phone: string): string {
 }
 
 export const demoContact = {
-  phone: '070-123 4567 (DEMO - Voorbeeld)',
-  phoneRaw: '070-1234567',
-  email: 'info@demo-schilder.nl (DEMO)',
+  phone: 'Hier komt jouw telefoonnummer',
+  phoneRaw: 'Hier komt jouw telefoonnummer',
+  email: 'Hier komt jouw e-mailadres',
   address: 'DEMO Straat 12, 2585 AB Den Haag (Voorbeeldadres)',
   kvk: '12345678 (DEMO nummer)',
   btw: 'NL001234567B01 (Voorbeeld)',

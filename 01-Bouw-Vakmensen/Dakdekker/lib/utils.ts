@@ -29,13 +29,6 @@ export function formatPhone(phone: string): string {
 }
 
 /**
- * Create tel: link from phone number
- */
-export function telLink(phone: string): string {
-  return `tel:${phone.replace(/\D/g, "")}`;
-}
-
-/**
  * Format price to EUR currency
  */
 export function formatPrice(price: number): string {
@@ -138,9 +131,9 @@ export const serviceAreas = [
 export const companyInfo = {
   name: "Dakwerken Van der Berg",
   founded: 1998,
-  phone: "030-1234567",
-  mobile: "06-12345678",
-  email: "info@dakwerkenvanderberg.nl",
+  phone: "Hier komt jouw telefoonnummer",
+  mobile: "Hier komt jouw telefoonnummer",
+  email: "Hier komt jouw e-mailadres",
   address: {
     street: "Dakwerkersstraat 42",
     city: "Utrecht",

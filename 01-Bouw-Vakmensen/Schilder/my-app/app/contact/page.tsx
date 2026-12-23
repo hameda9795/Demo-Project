@@ -95,9 +95,9 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900">Telefoon</h3>
-                    <a href={`tel:${demoContact.phoneRaw}`} className="text-teal-600 hover:underline">
+                    <p className="text-teal-600">
                       {demoContact.phone}
-                    </a>
+                    </p>
                   </div>
                 </div>
 
@@ -107,9 +107,9 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900">E-mail</h3>
-                    <a href={`mailto:${demoContact.email}`} className="text-teal-600 hover:underline">
+                    <p className="text-teal-600">
                       {demoContact.email}
-                    </a>
+                    </p>
                   </div>
                 </div>
 

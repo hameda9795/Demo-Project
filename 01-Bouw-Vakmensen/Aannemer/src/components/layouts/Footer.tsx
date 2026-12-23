@@ -73,22 +73,16 @@ export function Footer() {
             <h4 className="font-heading font-bold text-lg mb-4">Contact</h4>
             <ul className="space-y-3">
               <li>
-                <a
-                  href="tel:+31301234567"
-                  className="flex items-center gap-2 text-white/60 hover:text-safety transition-colors text-sm"
-                >
+                <span className="flex items-center gap-2 text-white/60 text-sm">
                   <Phone size={16} />
-                  030 - 123 4567
-                </a>
+                  Hier komt jouw telefoonnummer
+                </span>
               </li>
               <li>
-                <a
-                  href="mailto:info@vandenberg.nl"
-                  className="flex items-center gap-2 text-white/60 hover:text-safety transition-colors text-sm"
-                >
+                <span className="flex items-center gap-2 text-white/60 text-sm">
                   <Mail size={16} />
-                  info@vandenberg.nl
-                </a>
+                  Hier komt jouw e-mailadres
+                </span>
               </li>
               <li>
                 <span className="flex items-start gap-2 text-white/60 text-sm">

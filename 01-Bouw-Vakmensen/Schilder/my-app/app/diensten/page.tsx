@@ -133,13 +133,10 @@ export default function DienstenPage() {
             Neem contact met ons op voor een vrijblijvend adviesgesprek op locatie.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={`tel:${demoContact.phoneRaw}`}
-              className="flex items-center gap-2 px-8 py-4 bg-white text-gray-900 font-semibold rounded-full hover:bg-gray-100 transition-colors"
-            >
+            <p className="flex items-center gap-2 px-8 py-4 text-white font-semibold">
               <Phone className="w-5 h-5" />
               {demoContact.phone}
-            </a>
+            </p>
             <a
               href="https://techsolutionsutrecht.nl/contact"
               target="_blank"

@@ -119,7 +119,7 @@ export default function DashboardPage() {
                 Demo Gebruiker
               </p>
               <p className="text-xs text-warm-beige/60 truncate">
-                info@demo.nl
+                Hier komt jouw e-mailadres
               </p>
             </div>
           </div>
@@ -411,7 +411,7 @@ export default function DashboardPage() {
                   <label className="text-caption text-warm-taupe block mb-2">E-mailadres</label>
                   <input
                     type="email"
-                    value="info@demo.nl"
+                    value="Hier komt jouw e-mailadres"
                     readOnly
                     className="w-full p-3 bg-warm-cream border border-warm-taupe/20 text-warm-charcoal"
                   />

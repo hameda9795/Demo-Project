@@ -84,9 +84,9 @@ export default function PrivacyPage() {
               <h2 className="font-semibold text-deep-navy text-lg mb-3">7. Contact</h2>
               <p>
                 Voor vragen over dit privacybeleid kunt u contact met ons opnemen via{' '}
-                <a href="mailto:privacy@vandijkloodgieters.nl" className="text-water-blue hover:underline">
-                  privacy@vandijkloodgieters.nl
-                </a>
+                <span className="text-deep-navy">
+                  Hier komt jouw e-mailadres
+                </span>
               </p>
             </div>
 

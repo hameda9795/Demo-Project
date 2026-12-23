@@ -19,7 +19,7 @@ export default function LoginPage() {
   });
 
   // Demo credentials
-  const DEMO_USERNAME = "demo@accountant.nl";
+  const DEMO_USERNAME = "demo@example.com";
   const DEMO_PASSWORD = "demo123";
 
   const handleSubmit = async (e: React.FormEvent) => {

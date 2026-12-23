@@ -13,7 +13,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, ArrowRight, Sun, CloudRain, Shield } from "lucide-react";
-import { companyInfo, telLink } from "@/lib/utils";
+import { companyInfo } from "@/lib/utils";
 
 export function Hero() {
   // Static weather data for demo (decorative)
@@ -187,12 +187,11 @@ export function Hero() {
               </motion.div>
 
               {/* Emergency Quick Contact */}
-              <motion.a
-                href={telLink(companyInfo.mobile)}
+              <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.9 }}
-                className="absolute bottom-0 left-10 bg-white rounded-2xl p-5 shadow-2xl group cursor-pointer"
+                className="absolute bottom-0 left-10 bg-white rounded-2xl p-5 shadow-2xl"
               >
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 bg-emergency-red/10 rounded-full flex items-center justify-center">
@@ -205,14 +204,14 @@ export function Hero() {
                   </div>
                   <div>
                     <div className="text-xs text-storm-gray/60 uppercase tracking-wider">
-                      Spoed? Bel direct
+                      Spoed?
                     </div>
-                    <div className="text-xl font-heading font-bold text-storm-gray group-hover:text-safety-orange transition-colors">
+                    <div className="text-xl font-heading font-bold text-storm-gray">
                       {companyInfo.mobile}
                     </div>
                   </div>
                 </div>
-              </motion.a>
+              </motion.div>
 
               {/* Decorative Elements - Roof Lines */}
               <motion.div

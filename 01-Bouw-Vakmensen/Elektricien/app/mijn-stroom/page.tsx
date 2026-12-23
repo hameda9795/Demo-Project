@@ -6,7 +6,6 @@ import {
   Zap, 
   User, 
   Home, 
-  AlertTriangle, 
   FileText, 
   Phone,
   LogOut,
@@ -149,16 +148,10 @@ export default function ClientPortal() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <motion.a
-            href="tel:020-1234567"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="flex items-center justify-center gap-3 w-full py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white rounded-xl font-bold text-lg shadow-lg shadow-red-600/30"
-          >
-            <AlertTriangle className="w-6 h-6" />
-            Storing Melden (SPOED)
+          <div className="flex items-center justify-center gap-3 w-full py-4 text-white font-bold text-lg">
+            Hier komt jouw telefoonnummer
             <Phone className="w-5 h-5" />
-          </motion.a>
+          </div>
         </motion.div>
 
         {/* Circuit Diagram Overview */}

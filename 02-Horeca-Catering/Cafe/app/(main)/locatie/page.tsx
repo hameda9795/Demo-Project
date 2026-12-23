@@ -7,7 +7,7 @@
  */
 
 import { motion } from 'framer-motion';
-import { MapPin, Clock, Phone, Mail, Navigation, ExternalLink } from 'lucide-react';
+import { MapPin, Clock, Phone, Mail, Navigation } from 'lucide-react';
 import { DEMO_CONTACT, OPENING_HOURS } from '@/lib/data';
 
 export default function LocationPage() {
@@ -131,10 +131,7 @@ export default function LocationPage() {
       <div className="px-4 py-6">
         <h2 className="text-xl font-bold text-espresso-900 mb-4">Contact</h2>
         <div className="space-y-3">
-          <a
-            href={`tel:${DEMO_CONTACT.phone.replace(/\D/g, '')}`}
-            className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-soft"
-          >
+          <div className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-soft">
             <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
               <Phone className="w-6 h-6 text-green-600" />
             </div>
@@ -142,13 +139,9 @@ export default function LocationPage() {
               <p className="text-sm text-espresso-500">Telefoon</p>
               <p className="font-semibold text-espresso-900">{DEMO_CONTACT.phone}</p>
             </div>
-            <ExternalLink className="w-5 h-5 text-espresso-400" />
-          </a>
+          </div>
 
-          <a
-            href={`mailto:${DEMO_CONTACT.email.replace(' (DEMO)', '')}`}
-            className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-soft"
-          >
+          <div className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-soft">
             <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
               <Mail className="w-6 h-6 text-blue-600" />
             </div>
@@ -156,8 +149,7 @@ export default function LocationPage() {
               <p className="text-sm text-espresso-500">Email</p>
               <p className="font-semibold text-espresso-900">{DEMO_CONTACT.email}</p>
             </div>
-            <ExternalLink className="w-5 h-5 text-espresso-400" />
-          </a>
+          </div>
         </div>
       </div>
 

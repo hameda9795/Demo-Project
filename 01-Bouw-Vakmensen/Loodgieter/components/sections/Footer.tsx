@@ -114,22 +114,16 @@ export function Footer() {
             <h3 className="font-semibold text-lg mb-6">Contact</h3>
             <ul className="space-y-4">
               <li>
-                <a
-                  href="tel:010-1234567"
-                  className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors"
-                >
+                <span className="flex items-center gap-3 text-gray-400">
                   <Phone className="w-5 h-5 text-water-blue" />
-                  <span>010-1234567</span>
-                </a>
+                  <span>Hier komt jouw telefoonnummer</span>
+                </span>
               </li>
               <li>
-                <a
-                  href="mailto:info@vandijkloodgieters.nl"
-                  className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors"
-                >
+                <span className="flex items-center gap-3 text-gray-400">
                   <Mail className="w-5 h-5 text-water-blue" />
-                  <span>info@vandijkloodgieters.nl</span>
-                </a>
+                  <span>Hier komt jouw e-mailadres</span>
+                </span>
               </li>
               <li>
                 <div className="flex items-start gap-3 text-gray-400">

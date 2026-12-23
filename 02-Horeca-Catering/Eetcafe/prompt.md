@@ -30,10 +30,6 @@ Show "🔒 Demo" badge in header.
 Place this exact text in footer:
 "Deze website is een demonstratieversie. Alle intellectuele eigendomsrechten en inhoud behoren toe aan TechSolutionsUtrecht.
 
-Adres: Utrecht 3553 CW
-Tel: +31 6 23434286
-Email: info@techsolutionsutrecht.nl
-KvK: 99202301
 Site: techsolutiosutrecht.nl"
 
 ### 3. FLOATING CTA BUTTON (All pages)
@@ -51,10 +47,6 @@ NO unsplash URLs, NO food photos.
 ### 5. DEMO DATA
 Use this exact info:
 - Company Name: "Eetcafe De Demo (DEMO)"
-- Phone: "+31 6 23434286"
-- Email: "info@techsolutionsutrecht.nl"
-- Address: "Utrecht 3553 CW"
-- KvK: "99202301"
 
 ## CONTENT STRUCTURE:
 1. Hero: Asymmetric split (text left 55%, abstract overlapping circles SVG right 45%). H1: "Eten & Drinken in Utrecht" - large, editorial.

@@ -49,13 +49,10 @@ export function Header() {
 
           {/* Phone & CTA */}
           <div className="hidden lg:flex items-center gap-4">
-            <a 
-              href={`tel:${demoContact.phoneRaw}`}
-              className="flex items-center gap-2 text-gray-600 hover:text-teal-600 transition-colors"
-            >
+            <div className="hidden xl:flex items-center gap-2 text-gray-600">
               <Phone className="w-4 h-4" />
               <span className="text-sm font-medium">{demoContact.phone}</span>
-            </a>
+            </div>
             <Link
               href="/contact/"
               className="px-5 py-2.5 bg-gradient-to-r from-teal-500 to-teal-600 text-white font-semibold rounded-full hover:shadow-lg hover:shadow-teal-500/30 transition-all hover:-translate-y-0.5"
@@ -99,13 +96,10 @@ export function Header() {
                 </Link>
               ))}
               <div className="pt-4 border-t border-gray-100 mt-4">
-                <a 
-                  href={`tel:${demoContact.phoneRaw}`}
-                  className="flex items-center gap-2 py-3 px-4 text-gray-600"
-                >
+                <div className="flex items-center gap-2 py-3 px-4 text-gray-600">
                   <Phone className="w-4 h-4" />
                   <span className="text-sm">{demoContact.phone}</span>
-                </a>
+                </div>
                 <Link
                   href="/contact/"
                   onClick={() => setIsMenuOpen(false)}

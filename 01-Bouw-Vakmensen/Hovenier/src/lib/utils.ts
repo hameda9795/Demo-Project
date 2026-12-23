@@ -14,10 +14,10 @@ export function getCurrentSeason(): 'lente' | 'zomer' | 'herfst' | 'winter' {
 }
 
 export const demoContact = {
-  phone: "020-123 4567 (DEMO - Voorbeeld)",
-  phoneRaw: "020-1234567",
-  email: "info@demo-tuinbedrijf.nl (DEMO)",
-  emailRaw: "info@demo-tuinbedrijf.nl",
+  phone: "Hier komt jouw telefoonnummer",
+  phoneRaw: "Hier komt jouw telefoonnummer",
+  email: "Hier komt jouw e-mailadres",
+  emailRaw: "Hier komt jouw e-mailadres",
   address: "DEMO Straat 45, 5678 AB Amsterdam (Voorbeeldadres)",
   kvk: "12345678 (DEMO nummer)",
   btw: "NL001234567B01 (Voorbeeld)",

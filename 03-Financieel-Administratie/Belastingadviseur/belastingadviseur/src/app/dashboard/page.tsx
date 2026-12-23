@@ -146,9 +146,9 @@ export default function DashboardPage() {
               </div>
               <div>
                 <p className="text-sm font-medium">Thomas Jansen</p>
-                <a href="mailto:thomas@debrug.nl" className="text-xs text-terracotta-500 hover:underline">
-                  Stuur bericht
-                </a>
+                <p className="text-xs text-concrete-500">
+                  Hier komt jouw e-mailadres
+                </p>
               </div>
             </div>
           </div>

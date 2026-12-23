@@ -33,8 +33,8 @@ export default function Footer() {
             <p className="text-stone-light text-sm leading-relaxed">
               Oudegracht 123<br />
               3511 AB Utrecht<br />
-              <Link href="tel:+31301234567" className="hover:text-white transition-colors">030 - 123 4567</Link><br />
-              <Link href="mailto:hallo@delunchkamer.nl" className="hover:text-white transition-colors">hallo@delunchkamer.nl</Link>
+              Hier komt jouw telefoonnummer<br />
+              Hier komt jouw e-mailadres
             </p>
           </div>
 

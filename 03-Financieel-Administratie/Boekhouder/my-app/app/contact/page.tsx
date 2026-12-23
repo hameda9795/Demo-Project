@@ -18,14 +18,12 @@ const contactInfo = [
   {
     icon: Phone,
     title: "Telefoon",
-    content: "+31 20 123 4567",
-    href: "tel:+31201234567",
+    content: "Hier komt jouw telefoonnummer",
   },
   {
     icon: Mail,
     title: "E-mail",
-    content: "demo@techsolutionsutrecht.nl",
-    href: "mailto:demo@techsolutionsutrecht.nl",
+    content: "Hier komt jouw e-mailadres",
   },
   {
     icon: Clock,
@@ -66,26 +64,32 @@ export default function ContactPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {contactInfo.map((item, index) => {
               const Icon = item.icon;
+              const card = (
+                <GlassCard className="text-center h-full">
+                  <div className="w-12 h-12 rounded-xl bg-[#d4af37]/20 flex items-center justify-center mx-auto mb-4">
+                    <Icon className="w-6 h-6 text-[#d4af37]" />
+                  </div>
+                  <h3 className="font-semibold text-[#1e3a5f] dark:text-white mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">{item.content}</p>
+                </GlassCard>
+              );
               return (
-                <motion.a
+                <motion.div
                   key={item.title}
-                  href={item.href}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
                   className="block"
                 >
-                  <GlassCard className="text-center h-full">
-                    <div className="w-12 h-12 rounded-xl bg-[#d4af37]/20 flex items-center justify-center mx-auto mb-4">
-                      <Icon className="w-6 h-6 text-[#d4af37]" />
-                    </div>
-                    <h3 className="font-semibold text-[#1e3a5f] dark:text-white mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground">{item.content}</p>
-                  </GlassCard>
-                </motion.a>
+                  {item.href ? (
+                    <a href={item.href} className="block h-full">{card}</a>
+                  ) : (
+                    card
+                  )}
+                </motion.div>
               );
             })}
           </div>
@@ -234,20 +238,14 @@ export default function ContactPage() {
               We reageren meestal binnen 24 uur.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="tel:+31201234567"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1e3a5f] text-white font-semibold hover:bg-[#2a4a73] transition-colors"
-              >
+              <p className="inline-flex items-center justify-center gap-2 text-[#1e3a5f] dark:text-white font-semibold">
                 <Phone className="w-4 h-4" />
-                Bel direct
-              </a>
-              <a
-                href="mailto:demo@techsolutionsutrecht.nl"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border-2 border-[#1e3a5f]/20 text-[#1e3a5f] dark:text-white font-semibold hover:bg-[#1e3a5f]/10 transition-colors"
-              >
+                Hier komt jouw telefoonnummer
+              </p>
+              <p className="inline-flex items-center justify-center gap-2 text-[#1e3a5f] dark:text-white font-semibold">
                 <Mail className="w-4 h-4" />
-                Stuur e-mail
-              </a>
+                Hier komt jouw e-mailadres
+              </p>
             </div>
           </GlassCard>
         </div>

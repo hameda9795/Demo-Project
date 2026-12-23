@@ -34,8 +34,8 @@ export function Contact() {
   }
 
   const contactInfo = [
-    { icon: Phone, label: 'Telefoon', value: '010-1234567', href: 'tel:010-1234567' },
-    { icon: Mail, label: 'Email', value: 'info@vandijkloodgieters.nl', href: 'mailto:info@vandijkloodgieters.nl' },
+    { icon: Phone, label: 'Telefoon', value: 'Hier komt jouw telefoonnummer' },
+    { icon: Mail, label: 'Email', value: 'Hier komt jouw e-mailadres' },
     { icon: MapPin, label: 'Adres', value: 'Hoofdstraat 123, Rotterdam', href: '#' },
     { icon: Clock, label: 'Bereikbaar', value: '24/7 Spoedhulp', href: '#' },
   ]
@@ -176,25 +176,39 @@ export function Contact() {
             transition={{ duration: 0.6 }}
             className="space-y-6"
           >
-            {contactInfo.map((info, index) => (
-              <motion.a
-                key={info.label}
-                href={info.href}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow group"
-              >
-                <div className="w-14 h-14 bg-water-blue/10 rounded-full flex items-center justify-center group-hover:bg-water-blue group-hover:text-white transition-colors text-water-blue">
-                  <info.icon className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-sm text-steel-gray">{info.label}</p>
-                  <p className="font-semibold text-deep-navy">{info.value}</p>
-                </div>
-              </motion.a>
-            ))}
+            {contactInfo.map((info, index) => {
+              const motionProps = {
+                initial: { opacity: 0, y: 20 },
+                whileInView: { opacity: 1, y: 0 },
+                viewport: { once: true },
+                transition: { delay: index * 0.1 },
+              }
+              const details = (
+                <>
+                  <div className="w-14 h-14 bg-water-blue/10 rounded-full flex items-center justify-center group-hover:bg-water-blue group-hover:text-white transition-colors text-water-blue">
+                    <info.icon className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-steel-gray">{info.label}</p>
+                    <p className="font-semibold text-deep-navy">{info.value}</p>
+                  </div>
+                </>
+              )
+              return info.href ? (
+                <motion.a
+                  key={info.label}
+                  href={info.href}
+                  {...motionProps}
+                  className="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow group"
+                >
+                  {details}
+                </motion.a>
+              ) : (
+                <motion.div key={info.label} {...motionProps} className="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-sm">
+                  {details}
+                </motion.div>
+              )
+            })}
 
             {/* Emergency box */}
             <motion.div
@@ -208,13 +222,10 @@ export function Contact() {
               <p className="text-white/80 mb-4">
                 Wij zijn 24/7 beschikbaar voor spoedgevallen. Bel ons direct!
               </p>
-              <a
-                href="tel:010-1234567"
-                className="inline-flex items-center gap-2 bg-white text-emergency-orange px-6 py-3 rounded-full font-bold hover:shadow-lg transition-shadow"
-              >
+              <p className="inline-flex items-center gap-2 font-bold">
                 <Phone className="w-5 h-5" />
-                010-1234567
-              </a>
+                Hier komt jouw telefoonnummer
+              </p>
             </motion.div>
           </motion.div>
         </div>

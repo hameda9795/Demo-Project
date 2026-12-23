@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import { Zap, Phone, Mail, MapPin, ExternalLink } from "lucide-react"
-import { motion } from "framer-motion"
 
 export default function Footer() {
   return (
@@ -79,22 +78,16 @@ export default function Footer() {
             <h3 className="font-heading font-bold text-white mb-4">Contact</h3>
             <ul className="space-y-3">
               <li>
-                <a
-                  href="tel:020-1234567"
-                  className="flex items-center gap-2 text-gray-400 hover:text-electric-400 transition-colors"
-                >
+                <span className="flex items-center gap-2 text-gray-400">
                   <Phone className="w-4 h-4" />
-                  <span>020-1234567 (DEMO)</span>
-                </a>
+                  <span>Hier komt jouw telefoonnummer</span>
+                </span>
               </li>
               <li>
-                <a
-                  href="mailto:demo@elektro-voorbeeld.nl"
-                  className="flex items-center gap-2 text-gray-400 hover:text-electric-400 transition-colors"
-                >
+                <span className="flex items-center gap-2 text-gray-400">
                   <Mail className="w-4 h-4" />
-                  <span>demo@elektro-voorbeeld.nl (DEMO)</span>
-                </a>
+                  <span>Hier komt jouw e-mailadres</span>
+                </span>
               </li>
             </ul>
             
@@ -112,15 +105,10 @@ export default function Footer() {
             <p className="text-gray-400 text-sm mb-4">
               Stroomstoring of elektrisch probleem? Wij zijn 24/7 beschikbaar voor spoedklussen.
             </p>
-            <motion.a
-              href="tel:020-1234567"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-3 rounded-lg font-medium transition-colors"
-            >
+            <div className="flex items-center gap-2 text-gray-300 font-medium">
               <Phone className="w-5 h-5" />
-              <span>Bel Direct (DEMO)</span>
-            </motion.a>
+              <span>Hier komt jouw telefoonnummer</span>
+            </div>
           </div>
         </div>
 

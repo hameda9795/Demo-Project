@@ -10,7 +10,7 @@
 
 import Link from "next/link";
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
-import { companyInfo, telLink, serviceAreas } from "@/lib/utils";
+import { companyInfo, serviceAreas } from "@/lib/utils";
 
 const footerLinks = {
   diensten: [
@@ -67,20 +67,14 @@ export function Footer() {
 
             {/* Contact Info */}
             <div className="space-y-3">
-              <a
-                href={telLink(companyInfo.mobile)}
-                className="flex items-center gap-3 text-white/80 hover:text-safety-orange transition-colors"
-              >
+              <span className="flex items-center gap-3 text-white/80">
                 <Phone className="w-5 h-5" />
                 <span>{companyInfo.mobile}</span>
-              </a>
-              <a
-                href={`mailto:${companyInfo.email}`}
-                className="flex items-center gap-3 text-white/80 hover:text-safety-orange transition-colors"
-              >
+              </span>
+              <span className="flex items-center gap-3 text-white/80">
                 <Mail className="w-5 h-5" />
                 <span>{companyInfo.email}</span>
-              </a>
+              </span>
               <div className="flex items-start gap-3 text-white/60">
                 <MapPin className="w-5 h-5 mt-0.5" />
                 <span>

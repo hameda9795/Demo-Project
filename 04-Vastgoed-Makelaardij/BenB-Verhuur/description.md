@@ -82,12 +82,12 @@ Een premium Next.js 14 demo website voor een Bed & Breakfast / Vakantiewoning be
 9. `/eigenaarsdashboard` - Eigenaars dashboard
 
 ## Demo Inloggegevens
-- Email: demo@techsolutionsutrecht.nl
+- Email: demo@example.com
 - Wachtwoord: demo123
 
 ## Contact Gegevens
-- Email: info@techsolutionsutrecht.nl
-- Telefoon: +31 20 555 0199
+- Email: Hier komt jouw e-mailadres
+- Telefoon: Hier komt jouw telefoonnummer
 - Adres: Prinsengracht 456, 1017 KE Amsterdam
 - Website: www.techsolutionsutrecht.nl
 
