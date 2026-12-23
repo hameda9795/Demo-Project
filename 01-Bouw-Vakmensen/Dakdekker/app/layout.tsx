@@ -48,17 +48,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Dakwerken Van der Berg" }],
   creator: "Dakwerken Van der Berg",
   publisher: "Dakwerken Van der Berg",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     locale: "nl_NL",

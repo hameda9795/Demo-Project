@@ -18,6 +18,7 @@ const rajdhani = Rajdhani({
 })
 
 export const metadata: Metadata = {
+  robots: "noindex",
   title: "Stroom & Veiligheid Elektro | Professionele Elektricien Eindhoven",
   description: "24/7 spoedhulp elektricien in Eindhoven en Rotterdam. Specialist in laadpalen, smart home, meterkasten en zonnepanelen aansluiten.",
 }
