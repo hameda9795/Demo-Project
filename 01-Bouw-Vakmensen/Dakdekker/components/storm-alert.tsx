@@ -12,7 +12,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertTriangle, Phone, X, Wind } from "lucide-react";
-import { companyInfo, telLink, formatPhone } from "@/lib/utils";
+import { companyInfo } from "@/lib/utils";
 
 export function StormAlert() {
   const [isVisible, setIsVisible] = useState(false);
@@ -129,18 +129,15 @@ export function StormAlert() {
                   </p>
 
                   {/* Emergency Phone */}
-                  <a
-                    href={telLink(companyInfo.mobile)}
-                    className="group flex items-center gap-3 bg-white text-emergency-red px-5 py-3 rounded-xl font-heading font-bold text-lg shadow-lg hover:bg-yellow-300 transition-colors"
-                  >
+                  <div className="flex items-center gap-3 text-white font-heading font-bold text-lg">
                     <motion.div
                       animate={{ scale: [1, 1.2, 1] }}
                       transition={{ duration: 1.5, repeat: Infinity }}
                     >
                       <Phone className="w-6 h-6" />
                     </motion.div>
-                    <span>{formatPhone(companyInfo.mobile)}</span>
-                  </a>
+                    <span>{companyInfo.mobile}</span>
+                  </div>
 
                   {/* Additional Info */}
                   <div className="mt-4 pt-4 border-t border-white/20 flex items-center justify-between text-xs text-white/70">

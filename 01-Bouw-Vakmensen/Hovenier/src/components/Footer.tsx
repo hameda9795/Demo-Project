@@ -117,10 +117,6 @@ export function Footer() {
                 </div>
               </li>
             </ul>
-            <div className="mt-4 pt-4 border-t border-forest-800">
-              <p className="text-forest-300 text-xs">KVK: {demoContact.kvk}</p>
-              <p className="text-forest-300 text-xs">BTW: {demoContact.btw}</p>
-            </div>
           </div>
         </div>
 

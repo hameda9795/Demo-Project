@@ -133,13 +133,10 @@ export function FloatingNav() {
             </div>
 
             {/* Phone CTA */}
-            <a
-              href="tel:+31205550199"
-              className="flex items-center gap-2 px-4 py-2 bg-sage text-white rounded-full text-sm font-medium hover:bg-sage-600 transition-colors"
-            >
+            <div className="hidden xl:flex items-center gap-2 text-sm font-medium">
               <Phone className="w-4 h-4" />
-              <span>Bel ons</span>
-            </a>
+              <span>Hier komt jouw telefoonnummer</span>
+            </div>
           </div>
         </div>
       </motion.header>
@@ -243,18 +240,15 @@ export function FloatingNav() {
 
               {/* Contact Info */}
               <div className="mt-6 pt-6 border-t border-cream-200">
-                <a
-                  href="tel:+31205550199"
-                  className="flex items-center gap-3 py-3 text-charcoal"
-                >
+                <div className="flex items-center gap-3 py-3 text-charcoal">
                   <div className="w-10 h-10 bg-sage/10 rounded-full flex items-center justify-center">
                     <Phone className="w-5 h-5 text-sage" />
                   </div>
                   <div>
-                    <p className="text-sm text-charcoal/60">Bel ons direct</p>
-                    <p className="font-medium">+31 20 555 0199</p>
+                    <p className="text-sm text-charcoal/60">Telefoon</p>
+                    <p className="font-medium">Hier komt jouw telefoonnummer</p>
                   </div>
-                </a>
+                </div>
               </div>
             </motion.div>
           </motion.div>

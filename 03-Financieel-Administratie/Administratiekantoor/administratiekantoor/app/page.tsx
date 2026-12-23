@@ -395,15 +395,9 @@ export default function HomePage() {
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </Link>
-                <a href="tel:+31301234567">
-                  <Button 
-                    size="lg"
-                    variant="outline"
-                    className="brutal-border bg-transparent border-white text-white hover:bg-white hover:text-[#2C2420] transition-all font-mono uppercase tracking-wider w-full sm:w-auto"
-                  >
-                    Bel direct
-                  </Button>
-                </a>
+                <p className="flex items-center justify-center text-white font-mono w-full sm:w-auto">
+                  Hier komt jouw telefoonnummer
+                </p>
               </div>
             </div>
 

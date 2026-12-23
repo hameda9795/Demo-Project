@@ -6,6 +6,7 @@ import { FloatingCTA } from '@/components/FloatingCTA'
 import { DemoBanner } from '@/components/DemoBanner'
 
 export const metadata: Metadata = {
+  robots: "noindex",
   title: 'Perfect Stucwerk | Professionele Stukadoor Amsterdam & Utrecht',
   description: 'Vloeiend perfectionisme in stucwerk. Specialist in gladde wanden, sierpleister en naadloze afwerking. 10 jaar garantie. Vraag nu een gratis offerte aan.',
   keywords: 'stukadoor, stucwerk, sierpleister, spachtelputz, granol, Amsterdam, Utrecht, wandafwerking',

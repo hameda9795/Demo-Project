@@ -97,7 +97,7 @@ export default function HomePage() {
                 <div className="pt-6 border-t border-concrete-200">
                   <p className="text-sm text-concrete-500">
                     <span className="font-medium text-concrete-700">Demo:</span> Log in met{" "}
-                    <code className="px-1.5 py-0.5 bg-concrete-200 rounded text-xs">demo@debrug.nl</code>
+                    <code className="px-1.5 py-0.5 bg-concrete-200 rounded text-xs">demo@example.com</code>
                     {" / "}
                     <code className="px-1.5 py-0.5 bg-concrete-200 rounded text-xs">demo123</code>
                   </p>
@@ -311,12 +311,9 @@ export default function HomePage() {
                   Plan een afspraak
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Link>
-                <a 
-                  href="tel:0301234567" 
-                  className="inline-flex items-center px-8 py-4 border border-concrete-600 text-cream-50 font-medium tracking-wide uppercase text-sm hover:border-cream-50 transition-colors"
-                >
-                  Bel 030 - 123 4567
-                </a>
+                <p className="inline-flex items-center px-8 py-4 text-cream-50 font-medium text-sm">
+                  Hier komt jouw telefoonnummer
+                </p>
               </div>
             </div>
           </div>

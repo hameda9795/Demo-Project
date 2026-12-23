@@ -49,14 +49,14 @@ export default function Footer() {
             
             {/* Contact Info */}
             <div className="space-y-3">
-              <a href="tel:+31301234567" className="flex items-center gap-3 text-sm text-concrete-300 hover:text-terracotta-300 transition-colors">
+              <div className="flex items-center gap-3 text-sm text-concrete-300">
                 <Phone className="w-4 h-4 text-terracotta-400" />
-                <span>030 - 123 4567</span>
-              </a>
-              <a href="mailto:info@debrugadviseurs.nl" className="flex items-center gap-3 text-sm text-concrete-300 hover:text-terracotta-300 transition-colors">
+                <span>Hier komt jouw telefoonnummer</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-concrete-300">
                 <Mail className="w-4 h-4 text-terracotta-400" />
-                <span>info@debrugadviseurs.nl</span>
-              </a>
+                <span>Hier komt jouw e-mailadres</span>
+              </div>
               <div className="flex items-start gap-3 text-sm text-concrete-300">
                 <MapPin className="w-4 h-4 text-terracotta-400 flex-shrink-0 mt-0.5" />
                 <span>Nobelstraat 42<br />3583 CE Utrecht</span>

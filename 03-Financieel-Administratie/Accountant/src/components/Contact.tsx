@@ -18,13 +18,13 @@ const contactInfo = [
   {
     icon: Phone,
     label: "Telefoon",
-    value: "+31 (0)30 123 4567",
+    value: "Hier komt jouw telefoonnummer",
     subValue: "Ma t/m vr 8:30 - 17:30",
   },
   {
     icon: Mail,
     label: "E-mail",
-    value: "info@vandenberg-accountants.nl",
+    value: "Hier komt jouw e-mailadres",
     subValue: "We reageren binnen 24 uur",
   },
   {

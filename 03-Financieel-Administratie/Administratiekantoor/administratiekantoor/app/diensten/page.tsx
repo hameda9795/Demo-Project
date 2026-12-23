@@ -274,15 +274,9 @@ export default function DienstenPage() {
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
-              <a href="tel:+31301234567">
-                <Button 
-                  size="lg"
-                  variant="outline"
-                  className="brutal-border bg-transparent border-white text-white hover:bg-white hover:text-[#2C2420] transition-all font-mono uppercase tracking-wider"
-                >
-                  Bel +31 (0)30 123 4567
-                </Button>
-              </a>
+              <p className="flex items-center justify-center text-white font-mono">
+                Hier komt jouw telefoonnummer
+              </p>
             </div>
           </motion.div>
         </div>

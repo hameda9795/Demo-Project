@@ -400,7 +400,6 @@ export default function AdminPage() {
             <div className="border-b-2 border-electric-600 pb-4 mb-4">
               <h3 className="text-2xl font-heading font-bold text-electric-700">Stroom & Veiligheid Elektro</h3>
               <p className="text-gray-600">DEMO Straat 123, 1234 AB Eindhoven</p>
-              <p className="text-gray-600">KVK: 12345678 | BTW: NL001234567B01</p>
             </div>
             
             <div className="grid grid-cols-2 gap-8 mb-6">

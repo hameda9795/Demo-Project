@@ -28,25 +28,17 @@ const contactInfo = [
     icon: Phone,
     title: "Telefoon",
     lines: [
-      "030 - 123 4567",
+      "Hier komt jouw telefoonnummer",
       "Bereikbaar tijdens kantooruren",
     ],
-    action: {
-      label: "Bel direct",
-      href: "tel:0301234567",
-    },
   },
   {
     icon: Mail,
     title: "E-mail",
     lines: [
-      "info@debrugadviseurs.nl",
+      "Hier komt jouw e-mailadres",
       "Reactie binnen 24 uur",
     ],
-    action: {
-      label: "Stuur een e-mail",
-      href: "mailto:info@debrugadviseurs.nl",
-    },
   },
   {
     icon: Clock,
@@ -126,15 +118,6 @@ export default function ContactPage() {
                       </p>
                     ))}
                   </div>
-                  {info.action && (
-                    <a 
-                      href={info.action.href}
-                      className="inline-flex items-center text-sm font-medium text-terracotta-500 mt-4 hover:text-terracotta-600"
-                    >
-                      {info.action.label}
-                      <ArrowRight className="w-4 h-4 ml-1" />
-                    </a>
-                  )}
                 </div>
               ))}
             </div>

@@ -93,15 +93,15 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-teal-500 flex-shrink-0" />
-                <a href={`tel:${demoContact.phoneRaw}`} className="hover:text-teal-400">
+                <span>
                   {demoContact.phone}
-                </a>
+                </span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-teal-500 flex-shrink-0" />
-                <a href={`mailto:${demoContact.email}`} className="hover:text-teal-400">
+                <span>
                   {demoContact.email}
-                </a>
+                </span>
               </li>
               <li className="flex items-center gap-3">
                 <Clock className="w-5 h-5 text-teal-500 flex-shrink-0" />
@@ -109,10 +109,6 @@ export function Footer() {
               </li>
             </ul>
             
-            <div className="mt-4 pt-4 border-t border-gray-800 text-xs text-gray-500">
-              <p>KVK: {demoContact.kvk}</p>
-              <p>BTW: {demoContact.btw}</p>
-            </div>
           </div>
         </div>
 

@@ -18,6 +18,7 @@ const nunito = Nunito({
 })
 
 export const metadata: Metadata = {
+  robots: "noindex",
   title: 'Het Kleine Paradijs | Bed & Breakfast in het hart van Nederland',
   description: 'Uw thuis weg van huis. Geniet van huisgemaakt ontbijt en warme gastvrijheid bij Het Kleine Paradijs. Vier unieke kamers, persoonlijke service en ons beroemde ontbijt.',
   keywords: 'bed and breakfast, B&B, overnachting, ontbijt, Utrecht, Nederland, boutique hotel, romantisch verblijf',

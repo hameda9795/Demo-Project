@@ -25,15 +25,13 @@ const contactInfo = [
   {
     icon: Phone,
     title: "Telefoon",
-    value: "+31 (0)30 123 4567",
-    href: "tel:+31301234567",
+    value: "Hier komt jouw telefoonnummer",
     description: "Bereikbaar tijdens kantooruren"
   },
   {
     icon: Mail,
     title: "E-mail",
-    value: "info@bureaudekker.nl",
-    href: "mailto:info@bureaudekker.nl",
+    value: "Hier komt jouw e-mailadres",
     description: "We reageren binnen 24 uur"
   },
   {

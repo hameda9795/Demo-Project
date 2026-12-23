@@ -15,6 +15,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
+  robots: "noindex",
   title: 'De Gouden Boon | Specialty Coffee Utrecht',
   description: 'Uw dagelijkse ritueel in het hart van Utrecht. Specialty coffee, verse lunch en homemade pastries.',
   keywords: ['koffie', 'cafe', 'utrecht', 'specialty coffee', 'lunch', 'pastry'],

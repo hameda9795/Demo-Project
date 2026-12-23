@@ -451,13 +451,10 @@ export default function CustomerDashboard() {
               <p className="text-white/80 text-sm mb-4">
                 Bij acute lekkage of stormschade helpen wij 24/7.
               </p>
-              <a
-                href="tel:0612345678"
-                className="flex items-center justify-center gap-2 w-full py-3 bg-white text-emergency-red font-semibold rounded-xl hover:bg-white/90 transition-colors"
-              >
+              <p className="flex items-center justify-center gap-2 w-full py-3 font-semibold">
                 <Phone className="w-5 h-5" />
-                06-12345678
-              </a>
+                Hier komt jouw telefoonnummer
+              </p>
             </div>
           </div>
         </div>

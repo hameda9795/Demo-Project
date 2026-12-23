@@ -16,6 +16,7 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
+  robots: "noindex",
   title: 'Bouwbedrijf Van den Berg | Uw Aannemer in Utrecht',
   description: 'Al meer dan 25 jaar uw vertrouwde aannemer in Utrecht. Specialist in renovatie, nieuwbouw, dakwerk en timmerwerk. Vraag nu een offerte aan!',
   keywords: ['aannemer', 'bouwbedrijf', 'Utrecht', 'renovatie', 'nieuwbouw', 'dakwerk', 'timmerwerk'],

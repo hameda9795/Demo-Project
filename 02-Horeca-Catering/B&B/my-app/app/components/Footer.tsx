@@ -87,14 +87,14 @@ export default function Footer() {
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-strawberry-jam shrink-0" />
                 <span className="text-sm text-creamy-egg/70">
-                  030-9876543<br />
+                  Hier komt jouw telefoonnummer<br />
                   <span className="text-xs text-creamy-egg/50">(DEMO - Voorbeeld)</span>
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-strawberry-jam shrink-0" />
                 <span className="text-sm text-creamy-egg/70">
-                  welcome@demo-paradijs.nl<br />
+                  Hier komt jouw e-mailadres<br />
                   <span className="text-xs text-creamy-egg/50">(DEMO)</span>
                 </span>
               </li>

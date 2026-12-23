@@ -26,7 +26,7 @@ export default function LoginPage() {
 
     // Demo login logic
     setTimeout(() => {
-      if (formState.email === "demo@debrug.nl" && formState.password === "demo123") {
+      if (formState.email === "demo@example.com" && formState.password === "demo123") {
         router.push("/dashboard");
       } else {
         setError("Ongeldig e-mailadres of wachtwoord. Probeer de demo gegevens.");
@@ -37,7 +37,7 @@ export default function LoginPage() {
 
   const fillDemoCredentials = () => {
     setFormState({
-      email: "demo@debrug.nl",
+      email: "demo@example.com",
       password: "demo123",
       rememberMe: false,
     });
@@ -70,7 +70,7 @@ export default function LoginPage() {
                 <div className="bg-ochre-100 border border-ochre-200 p-4 mb-6">
                   <p className="text-sm text-ochre-800 font-medium mb-2">Demo toegang:</p>
                   <div className="space-y-1 text-sm text-ochre-700">
-                    <p>E-mail: <code className="bg-ochre-200 px-1.5 py-0.5 rounded">demo@debrug.nl</code></p>
+                    <p>E-mail: <code className="bg-ochre-200 px-1.5 py-0.5 rounded">demo@example.com</code></p>
                     <p>Wachtwoord: <code className="bg-ochre-200 px-1.5 py-0.5 rounded">demo123</code></p>
                   </div>
                   <button
@@ -201,9 +201,9 @@ export default function LoginPage() {
                 <div className="mt-8 pt-6 border-t border-concrete-200">
                   <p className="text-sm text-concrete-600 text-center">
                     Hulp nodig bij inloggen?{" "}
-                    <a href="tel:0301234567" className="text-terracotta-500 hover:text-terracotta-600">
-                      Bel ons op 030 - 123 4567
-                    </a>
+                    <span className="text-concrete-700">
+                      Hier komt jouw telefoonnummer
+                    </span>
                   </p>
                 </div>
               </div>

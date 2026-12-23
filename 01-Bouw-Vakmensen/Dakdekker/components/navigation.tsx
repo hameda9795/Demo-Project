@@ -12,7 +12,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Menu, X, ChevronDown } from "lucide-react";
-import { companyInfo, telLink, cn } from "@/lib/utils";
+import { companyInfo, cn } from "@/lib/utils";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -116,10 +116,9 @@ export function Navigation() {
 
             {/* CTA & Phone */}
             <div className="hidden lg:flex items-center gap-4">
-              <a
-                href={telLink(companyInfo.mobile)}
+              <div
                 className={cn(
-                  "flex items-center gap-2 font-heading font-semibold transition-all duration-300",
+                  "hidden xl:flex items-center gap-2 font-heading font-semibold transition-all duration-300",
                   isScrolled ? "text-safety-orange" : "text-white"
                 )}
               >
@@ -130,7 +129,7 @@ export function Navigation() {
                   <Phone className="w-5 h-5" />
                 </motion.div>
                 <span>{companyInfo.mobile}</span>
-              </a>
+              </div>
               <Link
                 href="#offerte"
                 className="btn-tile text-sm"
@@ -201,13 +200,10 @@ export function Navigation() {
                 ))}
 
                 <div className="mt-6 pt-6 border-t border-storm-gray/10">
-                  <a
-                    href={telLink(companyInfo.mobile)}
-                    className="flex items-center gap-3 py-3 px-4 text-lg font-heading font-semibold text-safety-orange"
-                  >
+                  <div className="flex items-center gap-3 py-3 px-4 text-lg font-heading font-semibold text-safety-orange">
                     <Phone className="w-5 h-5" />
                     {companyInfo.mobile}
-                  </a>
+                  </div>
                   <Link
                     href="#offerte"
                     onClick={handleNavClick}
@@ -222,19 +218,11 @@ export function Navigation() {
         )}
       </AnimatePresence>
 
-      {/* Mobile Sticky Call Button */}
-      <a
-        href={telLink(companyInfo.mobile)}
-        className="lg:hidden fixed bottom-4 left-4 right-4 z-40 flex items-center justify-center gap-3 bg-green-600 text-white py-4 px-6 rounded-xl font-heading font-bold shadow-xl"
-      >
-        <motion.div
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        >
-          <Phone className="w-5 h-5" />
-        </motion.div>
-        Direct Bellen
-      </a>
+      {/* Mobile phone field */}
+      <div className="lg:hidden fixed bottom-4 left-4 right-4 z-40 pointer-events-none flex items-center justify-center gap-3 bg-white text-storm-gray py-3 px-6 rounded-xl font-heading font-semibold shadow-xl">
+        <Phone className="w-5 h-5" />
+        {companyInfo.mobile}
+      </div>
     </>
   );
 }

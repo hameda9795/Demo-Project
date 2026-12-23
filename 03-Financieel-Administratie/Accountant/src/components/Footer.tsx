@@ -174,7 +174,7 @@ export function Footer() {
             <p className="flex items-center gap-4">
               <span>Koningssingel 123, 3581 GA Utrecht</span>
               <span className="hidden sm:inline">•</span>
-              <span>+31 (0)30 123 4567</span>
+              <span>Hier komt jouw telefoonnummer</span>
             </p>
           </div>
         </div>

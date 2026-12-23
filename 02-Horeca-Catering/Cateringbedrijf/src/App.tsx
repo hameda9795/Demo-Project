@@ -58,10 +58,9 @@ interface Order {
 // ============================================
 const COMPANY_INFO = {
   name: 'Catering Atelier Utrecht (DEMO)',
-  phone: '+31 6 25518708',
-  email: 'demo@techsolutionsutrecht.nl',
+  phone: 'Hier komt jouw telefoonnummer',
+  email: 'Hier komt jouw e-mailadres',
   address: 'Demo Vest 45, 3511 AB Utrecht',
-  kvk: '99202301',
 };
 
 const MENU_COURSES: Course[] = [
@@ -1124,12 +1123,9 @@ function ContactSection() {
                   </div>
                   <div>
                     <p className="editorial-caption text-charcoal/40 mb-1">Telefoon</p>
-                    <a 
-                      href={`tel:${COMPANY_INFO.phone}`} 
-                      className="font-serif text-lg text-charcoal hover:text-teal transition-colors"
-                    >
+                    <p className="font-serif text-lg text-charcoal">
                       {COMPANY_INFO.phone}
-                    </a>
+                    </p>
                   </div>
                 </div>
 
@@ -1139,12 +1135,9 @@ function ContactSection() {
                   </div>
                   <div>
                     <p className="editorial-caption text-charcoal/40 mb-1">E-mail</p>
-                    <a 
-                      href={`mailto:${COMPANY_INFO.email}`} 
-                      className="font-serif text-lg text-charcoal hover:text-teal transition-colors"
-                    >
+                    <p className="font-serif text-lg text-charcoal">
                       {COMPANY_INFO.email}
-                    </a>
+                    </p>
                   </div>
                 </div>
 
@@ -1312,7 +1305,7 @@ function Footer() {
           {/* Legal Text - Exact as specified */}
           <div className="border-t border-cream/10 pt-8">
             <p className="text-center text-xs text-cream/40 leading-relaxed max-w-3xl mx-auto">
-              Deze website is een demonstratieversie. Alle intellectuele eigendomsrechten en inhoud behoren toe aan TechSolutionsUtrecht. Contact: info@techsolutionsutrecht.nl | KvK: 99202301 | Utrecht
+              Deze website is een demonstratieversie. Alle intellectuele eigendomsrechten en inhoud behoren toe aan TechSolutionsUtrecht.
             </p>
           </div>
         </div>

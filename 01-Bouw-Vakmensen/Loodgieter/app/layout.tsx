@@ -19,6 +19,7 @@ const inter = Inter({
 
 // Metadata for SEO
 export const metadata: Metadata = {
+  robots: "noindex",
   title: 'Van Dijk Loodgieters | 24/7 Spoedhulp Rotterdam',
   description: 'Professionele loodgietersdiensten in Rotterdam en omgeving. 24/7 spoedhulp, lekkages, verwarming, sanitair en riool. VCA gecertificeerd met 15 jaar ervaring.',
   keywords: ['loodgieter', 'rotterdam', 'spoed', 'lekkage', 'verwarming', 'sanitair', 'riool', '24/7'],

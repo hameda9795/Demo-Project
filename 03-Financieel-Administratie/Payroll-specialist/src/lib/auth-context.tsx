@@ -35,7 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (email === "demo" && password === "demo123") {
       const demoUser: User = {
         id: "1",
-        email: "demo@salarispro.nl",
+        email: "demo@example.com",
         name: "Jan de Vries",
         role: "employee",
         company: "Tech Solutions Utrecht",
@@ -48,7 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (email === "admin" && password === "admin123") {
       const adminUser: User = {
         id: "2",
-        email: "admin@salarispro.nl",
+        email: "demo@example.com",
         name: "Maria Jansen",
         role: "admin",
         company: "SalarisPro Nederland",

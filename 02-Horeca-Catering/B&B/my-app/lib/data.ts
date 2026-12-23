@@ -271,7 +271,7 @@ export const hostTips: HostTip[] = [
   {
     id: '3',
     title: 'Geheim restaurant aan de gracht',
-    description: 'Restaurant De Oude Gracht heeft geen website en geen uithangbord. Bel ze op 030-1234567 (vraag naar Piet) en zeg dat Jan je heeft gestuurd. Verwacht culinaire verrassingen!',
+    description: 'Restaurant De Oude Gracht heeft geen website en geen uithangbord. Verwacht culinaire verrassingen!',
     category: 'secret',
   },
 ]

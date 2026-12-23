@@ -254,12 +254,6 @@ export function Contact() {
                     </div>
                   </li>
                 </ul>
-
-                {/* KVK/BTW */}
-                <div className="mt-6 pt-6 border-t border-[#F5F5DC]/10 text-xs text-[#F5F5DC]/50">
-                  <p>KVK: {CONTACT_INFO.kvk}</p>
-                  <p>BTW: {CONTACT_INFO.btw}</p>
-                </div>
               </div>
 
               {/* Service Areas */}

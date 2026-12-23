@@ -271,15 +271,10 @@ export default function SafetyCheck() {
                       {/* Actions */}
                       <div className="flex flex-col sm:flex-row gap-4">
                         {(riskLevel === "red" || riskLevel === "orange") && (
-                          <motion.a
-                            href="tel:020-1234567"
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="flex-1 flex items-center justify-center gap-2 bg-electric-600 hover:bg-electric-700 text-white px-6 py-4 rounded-xl font-bold transition-colors"
-                          >
+                          <div className="flex-1 flex items-center justify-center gap-2 text-white px-6 py-4 font-bold">
                             <Phone className="w-5 h-5" />
-                            Plan een Inspectie (DEMO)
-                          </motion.a>
+                            Hier komt jouw telefoonnummer
+                          </div>
                         )}
                         <motion.button
                           onClick={resetCheck}

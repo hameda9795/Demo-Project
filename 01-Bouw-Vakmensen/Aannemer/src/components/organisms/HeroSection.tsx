@@ -126,12 +126,10 @@ export function HeroSection() {
                   <ArrowRight className="group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
-              <a href="tel:+31301234567">
-                <Button variant="outline" size="lg">
-                  <Phone size={18} className="mr-2" />
-                  Bel Direct
-                </Button>
-              </a>
+              <p className="flex items-center font-medium text-white">
+                <Phone size={18} className="mr-2" />
+                Hier komt jouw telefoonnummer
+              </p>
             </motion.div>
 
             {/* Stats */}

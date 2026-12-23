@@ -48,18 +48,18 @@ export function Footer() {
             
             {/* Contact Info */}
             <div className="space-y-3 pt-4">
-              <a href="tel:+31301234567" className="flex items-center gap-3 text-[#B8A99A] hover:text-[#C17A5C] transition-colors group">
-                <div className="w-10 h-10 brutal-border bg-[#3D332D] flex items-center justify-center group-hover:bg-[#C17A5C] transition-colors">
+              <div className="flex items-center gap-3 text-[#B8A99A]">
+                <div className="w-10 h-10 brutal-border bg-[#3D332D] flex items-center justify-center">
                   <Phone className="w-4 h-4" />
                 </div>
-                <span className="font-mono text-sm">+31 (0)30 123 4567</span>
-              </a>
-              <a href="mailto:info@bureaudekker.nl" className="flex items-center gap-3 text-[#B8A99A] hover:text-[#C17A5C] transition-colors group">
-                <div className="w-10 h-10 brutal-border bg-[#3D332D] flex items-center justify-center group-hover:bg-[#C17A5C] transition-colors">
+                <span className="font-mono text-sm">Hier komt jouw telefoonnummer</span>
+              </div>
+              <div className="flex items-center gap-3 text-[#B8A99A]">
+                <div className="w-10 h-10 brutal-border bg-[#3D332D] flex items-center justify-center">
                   <Mail className="w-4 h-4" />
                 </div>
-                <span className="font-mono text-sm">info@bureaudekker.nl</span>
-              </a>
+                <span className="font-mono text-sm">Hier komt jouw e-mailadres</span>
+              </div>
               <div className="flex items-start gap-3 text-[#B8A99A]">
                 <div className="w-10 h-10 brutal-border bg-[#3D332D] flex items-center justify-center flex-shrink-0">
                   <MapPin className="w-4 h-4" />

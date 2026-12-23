@@ -60,11 +60,11 @@ export function Footer() {
             <div className="space-y-3 text-sm">
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-sand-400" />
-                <span>020-123 4567 (DEMO - Voorbeeld)</span>
+                <span>Hier komt jouw telefoonnummer</span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-sand-400" />
-                <span>info@demo-stukadoor.nl (DEMO)</span>
+                <span>Hier komt jouw e-mailadres</span>
               </div>
               <div className="flex items-center gap-3">
                 <MapPin className="w-4 h-4 text-sand-400" />
@@ -135,10 +135,6 @@ export function Footer() {
             <p>
               © {new Date().getFullYear()} Perfect Stucwerk (DEMO). Alle rechten voorbehouden.
             </p>
-            <div className="flex items-center gap-6">
-              <span>KVK: 12345678 (DEMO)</span>
-              <span>BTW: NL001234567B01 (Voorbeeld)</span>
-            </div>
           </div>
           <p className="text-center text-xs text-stone-600 mt-4">
             Dit is een voorbeeld website. Contact opnemen voor dit project:{' '}

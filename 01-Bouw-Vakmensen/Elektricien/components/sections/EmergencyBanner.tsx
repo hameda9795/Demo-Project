@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, Phone, AlertTriangle, Zap } from "lucide-react"
+import { X, Phone, AlertTriangle } from "lucide-react"
 
 export default function EmergencyBanner() {
   const [isVisible, setIsVisible] = useState(true)
@@ -65,26 +65,10 @@ export default function EmergencyBanner() {
               </div>
 
               {/* Center: Phone number */}
-              <motion.a
-                href="tel:020-1234567"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="flex items-center gap-3 bg-white text-red-900 px-6 py-3 rounded-full font-bold text-xl shadow-lg"
-              >
+              <div className="flex items-center gap-3 text-white font-bold text-xl">
                 <Phone className="w-5 h-5" />
-                020-1234567 (DEMO)
-              </motion.a>
-
-              {/* Right: Emergency CTA */}
-              <motion.a
-                href="tel:020-1234567"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="btn-electric flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold shadow-lg shadow-red-600/30"
-              >
-                <Zap className="w-5 h-5" fill="currentColor" />
-                SPOED: Stroom eruit?
-              </motion.a>
+                Hier komt jouw telefoonnummer
+              </div>
 
               {/* Close button */}
               <button

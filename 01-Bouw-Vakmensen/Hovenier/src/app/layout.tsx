@@ -18,6 +18,7 @@ const dmSerif = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
+  robots: "noindex",
   title: "Groen & Tuin Architectuur | Hovenier Amsterdam & Haarlem",
   description: "Professionele tuinontwerp, aanleg en onderhoud in de Amsterdam/Haarlem regio. Creëer uw droomtuin met onze expertise.",
   keywords: "hovenier, tuinarchitectuur, tuinontwerp, tuinaanleg, Amsterdam, Haarlem, tuinonderhoud",

@@ -51,8 +51,8 @@ export function Footer() {
             <div className="space-y-2 text-sm">
               <p>Croeselaan 125</p>
               <p>3521 BC Utrecht</p>
-              <p>Tel: +31 30 987 6543</p>
-              <p>info@techsolutionsutrecht.nl</p>
+              <p>Tel: Hier komt jouw telefoonnummer</p>
+              <p>Hier komt jouw e-mailadres</p>
             </div>
           </div>
 

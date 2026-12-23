@@ -21,8 +21,8 @@ import type {
 // ============================================
 
 export const DEMO_CONTACT = {
-  phone: '030-1234567 (DEMO - Voorbeeld)',
-  email: 'info@demo-hotel.nl (DEMO)',
+  phone: 'Hier komt jouw telefoonnummer',
+  email: 'Hier komt jouw e-mailadres',
   address: 'DEMO Domplein 1, 3512 JC Utrecht (Voorbeeldadres)',
   kvk: '87654321 (DEMO nummer)',
 } as const;
@@ -399,7 +399,7 @@ export const demoBookings: Booking[] = [
       firstName: 'Jan',
       lastName: 'Jansen',
       email: 'jan.jansen@voorbeeld.nl',
-      phone: '06-12345678',
+      phone: 'Hier komt jouw telefoonnummer',
     },
     room: rooms[0],
     checkIn: new Date('2025-03-15'),
@@ -419,7 +419,7 @@ export const demoBookings: Booking[] = [
       firstName: 'Emma',
       lastName: 'van den Berg',
       email: 'emma.berg@voorbeeld.nl',
-      phone: '06-87654321',
+      phone: 'Hier komt jouw telefoonnummer',
     },
     room: rooms[2],
     checkIn: new Date('2025-03-15'),

@@ -7,13 +7,13 @@ const contactInfo = [
   {
     icon: Phone,
     label: 'Telefoon (DEMO)',
-    value: '020-123 4567',
+    value: 'Hier komt jouw telefoonnummer',
     subtext: 'Ma-Vr 08:00-17:00',
   },
   {
     icon: Mail,
     label: 'Email (DEMO)',
-    value: 'info@demo-stukadoor.nl',
+    value: 'Hier komt jouw e-mailadres',
     subtext: 'Reactie binnen 24 uur',
   },
   {
@@ -123,8 +123,6 @@ export default function ContactPage() {
               </div>
               <div className="space-y-2 text-sm">
                 <p><span className="text-stone-400">Bedrijfsnaam:</span> Perfect Stucwerk B.V. (DEMO)</p>
-                <p><span className="text-stone-400">KVK:</span> 12345678 (DEMO nummer)</p>
-                <p><span className="text-stone-400">BTW:</span> NL001234567B01 (Voorbeeld)</p>
                 <p><span className="text-stone-400">IBAN:</span> NL00DEMO0123456789</p>
               </div>
             </motion.div>

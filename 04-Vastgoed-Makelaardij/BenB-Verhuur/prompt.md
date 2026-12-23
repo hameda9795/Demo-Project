@@ -47,7 +47,7 @@
 ✅ Review cards
 
 ## Demo Credentials
-- Email: demo@techsolutionsutrecht.nl
+- Email: demo@example.com
 - Wachtwoord: demo123
 
 ## Build Output

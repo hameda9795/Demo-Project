@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | Dakwerken Van der Berg",
   },
   description:
-    "Professionele dakdekker in Utrecht en omgeving. Dakreparatie, renovatie, isolatie en noodhulp. 10 jaar garantie. Gratis dakinspectie. Bel direct: 030-1234567",
+    "Professionele dakdekker in Utrecht en omgeving. Dakreparatie, renovatie, isolatie en noodhulp. 10 jaar garantie. Gratis dakinspectie.",
   keywords: [
     "dakdekker",
     "dakreparatie",
@@ -48,17 +48,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Dakwerken Van der Berg" }],
   creator: "Dakwerken Van der Berg",
   publisher: "Dakwerken Van der Berg",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     locale: "nl_NL",
@@ -110,8 +100,6 @@ const structuredData = {
   image: "https://dakwerkenvanderberg.nl/images/dakdekker/hero/sunset-roof.jpg",
   "@id": "https://dakwerkenvanderberg.nl",
   url: "https://dakwerkenvanderberg.nl",
-  telephone: "+31301234567",
-  email: "info@dakwerkenvanderberg.nl",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Dakwerkersstraat 42",

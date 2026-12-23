@@ -18,6 +18,7 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
+  robots: "noindex",
   title: 'Kleur & Verf Meesters | Professioneel Schilderwerk Den Haag & Rotterdam',
   description: 'Professioneel schilderwerk in Den Haag, Rotterdam en omgeving. Binnen- en buitenschilderwerk, streeploze kwaliteit met 5 jaar garantie. Gratis offerte!',
   keywords: 'schilder, schilderwerk, den haag, rotterdam, binnenschilderwerk, buitenschilderwerk, verf',

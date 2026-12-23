@@ -25,13 +25,13 @@ const contactInfo = [
   {
     icon: Phone,
     title: "Telefoon",
-    content: "+31 20 555 0199",
+    content: "Hier komt jouw telefoonnummer",
     description: "Ma-Vr 09:00 - 18:00",
   },
   {
     icon: Mail,
     title: "E-mail",
-    content: "info@techsolutionsutrecht.nl",
+    content: "Hier komt jouw e-mailadres",
     description: "We reageren binnen 24 uur",
   },
   {
@@ -196,20 +196,15 @@ export default function ContactPage() {
             </Card>
 
             {/* WhatsApp CTA */}
-            <a
-              href="https://wa.me/31205550199"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 flex items-center gap-4 p-6 bg-green-500 text-white rounded-2xl hover:bg-green-600 transition-colors"
-            >
-              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+            <div className="mt-6 flex items-center gap-4 p-6 bg-sage/10 text-charcoal rounded-2xl">
+              <div className="w-12 h-12 bg-sage/20 rounded-full flex items-center justify-center">
                 <MessageCircle className="w-6 h-6" />
               </div>
               <div>
-                <p className="font-medium">Direct antwoord via WhatsApp</p>
-                <p className="text-sm text-white/80">Klik om te chatten</p>
+                <p className="font-medium">WhatsApp</p>
+                <p className="text-sm text-charcoal/60">Hier komt jouw telefoonnummer</p>
               </div>
-            </a>
+            </div>
           </motion.div>
 
           {/* Contact Info & Map */}

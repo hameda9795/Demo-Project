@@ -22,7 +22,7 @@ import {
   CheckCircle,
   AlertCircle 
 } from "lucide-react";
-import { companyInfo, serviceAreas, telLink } from "@/lib/utils";
+import { companyInfo, serviceAreas } from "@/lib/utils";
 
 // Dutch form validation schema
 const contactSchema = z.object({
@@ -82,35 +82,29 @@ export function Contact() {
 
             {/* Contact Details */}
             <div className="space-y-6 mb-10">
-              <a
-                href={telLink(companyInfo.mobile)}
-                className="flex items-center gap-4 group"
-              >
-                <div className="w-14 h-14 bg-safety-orange/20 rounded-xl flex items-center justify-center group-hover:bg-safety-orange transition-colors">
-                  <Phone className="w-6 h-6 text-safety-orange group-hover:text-white transition-colors" />
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 bg-safety-orange/20 rounded-xl flex items-center justify-center">
+                  <Phone className="w-6 h-6 text-safety-orange" />
                 </div>
                 <div>
                   <div className="text-white/50 text-sm">Telefoon (spoed)</div>
-                  <div className="text-white font-heading text-xl font-bold group-hover:text-safety-orange transition-colors">
+                  <div className="text-white font-heading text-xl font-bold">
                     {companyInfo.mobile}
                   </div>
                 </div>
-              </a>
+              </div>
 
-              <a
-                href={`mailto:${companyInfo.email}`}
-                className="flex items-center gap-4 group"
-              >
-                <div className="w-14 h-14 bg-sky-blue/20 rounded-xl flex items-center justify-center group-hover:bg-sky-blue transition-colors">
-                  <Mail className="w-6 h-6 text-sky-blue group-hover:text-white transition-colors" />
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 bg-sky-blue/20 rounded-xl flex items-center justify-center">
+                  <Mail className="w-6 h-6 text-sky-blue" />
                 </div>
                 <div>
                   <div className="text-white/50 text-sm">E-mail</div>
-                  <div className="text-white font-heading text-lg font-bold group-hover:text-sky-blue transition-colors">
+                  <div className="text-white font-heading text-lg font-bold">
                     {companyInfo.email}
                   </div>
                 </div>
-              </a>
+              </div>
 
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center">

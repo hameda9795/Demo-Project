@@ -142,9 +142,9 @@ export function MobileNavigation() {
                 <h3 className="text-white font-heading font-bold mb-2">Contact</h3>
                 <p className="text-white/60 text-sm mb-1">Bouwbedrijf Van den Berg</p>
                 <p className="text-white/60 text-sm mb-1">1234 AB Utrecht</p>
-                <a href="tel:+31301234567" className="text-safety text-sm hover:underline">
-                  030 - 123 4567
-                </a>
+                <p className="text-safety text-sm">
+                  Hier komt jouw telefoonnummer
+                </p>
               </div>
             </nav>
           </motion.div>

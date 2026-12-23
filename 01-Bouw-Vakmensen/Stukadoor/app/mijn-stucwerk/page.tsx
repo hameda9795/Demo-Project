@@ -17,7 +17,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 
-const DEMO_EMAIL = 'klant@demo.nl'
+const DEMO_EMAIL = 'demo@example.com'
 const DEMO_PASSWORD = 'demo2024'
 
 const projectProgress = [

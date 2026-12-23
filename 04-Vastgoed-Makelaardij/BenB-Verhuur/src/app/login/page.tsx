@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("demo@techsolutionsutrecht.nl");
+  const [email, setEmail] = useState("demo@example.com");
   const [password, setPassword] = useState("demo123");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -27,7 +27,7 @@ export default function LoginPage() {
     // Simulate login
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    if (email === "demo@techsolutionsutrecht.nl" && password === "demo123") {
+    if (email === "demo@example.com" && password === "demo123") {
       // Redirect based on selected tab
       if (activeTab === "owner") {
         router.push("/eigenaarsdashboard");
@@ -194,7 +194,7 @@ export default function LoginPage() {
           {/* Demo Credentials */}
           <div className="mt-6 p-4 bg-sage/10 rounded-xl border border-sage/20">
             <p className="text-sm font-medium text-sage mb-1">Demo inloggegevens:</p>
-            <p className="text-sm text-charcoal/60">Email: demo@techsolutionsutrecht.nl</p>
+            <p className="text-sm text-charcoal/60">Email: demo@example.com</p>
             <p className="text-sm text-charcoal/60">Wachtwoord: demo123</p>
           </div>
 

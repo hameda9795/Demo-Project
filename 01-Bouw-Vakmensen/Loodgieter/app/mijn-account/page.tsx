@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 const mockCustomer = {
   name: 'Jan de Vries',
   email: 'jan@example.com',
-  phone: '06-12345678',
+  phone: 'Hier komt jouw telefoonnummer',
   address: 'Hoofdstraat 45, 3011 AA Rotterdam',
 }
 

@@ -44,7 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         username: "demo",
         role: "client",
         name: "Jan van der Berg",
-        email: "jan@example.nl",
+        email: "demo@example.com",
       };
       setUser(user);
       localStorage.setItem("boekhouder_user", JSON.stringify(user));
@@ -58,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         username: "admin",
         role: "admin",
         name: "Administrator",
-        email: "admin@techsolutionsutrecht.nl",
+        email: "demo@example.com",
       };
       setUser(user);
       localStorage.setItem("boekhouder_user", JSON.stringify(user));

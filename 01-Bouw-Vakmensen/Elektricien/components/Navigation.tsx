@@ -80,13 +80,10 @@ export default function Navigation() {
             </div>
             
             {/* Phone */}
-            <a
-              href="tel:020-1234567"
-              className="flex items-center gap-2 bg-electric-600 hover:bg-electric-700 text-white px-4 py-2 rounded-lg transition-colors"
-            >
+            <div className="flex items-center gap-2 text-white">
               <Phone className="w-4 h-4" />
-              <span className="text-sm font-medium">020-1234567 (DEMO)</span>
-            </a>
+              <span className="text-sm font-medium">Hier komt jouw telefoonnummer</span>
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
@@ -136,13 +133,10 @@ export default function Navigation() {
               </div>
               
               {/* Mobile Phone */}
-              <a
-                href="tel:020-1234567"
-                className="flex items-center justify-center gap-2 bg-electric-600 text-white px-4 py-3 rounded-lg mt-2"
-              >
+              <div className="flex items-center gap-2 text-white px-4 py-3 mt-2">
                 <Phone className="w-4 h-4" />
-                <span className="text-sm font-medium">020-1234567 (DEMO)</span>
-              </a>
+                <span className="text-sm font-medium">Hier komt jouw telefoonnummer</span>
+              </div>
             </nav>
           </motion.div>
         )}

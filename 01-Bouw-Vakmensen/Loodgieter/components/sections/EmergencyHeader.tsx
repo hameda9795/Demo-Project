@@ -19,12 +19,9 @@ export function EmergencyHeader() {
           <Phone className="w-4 h-4" />
         </motion.div>
         <span>24/7 Spoedhulp beschikbaar - Bel direct</span>
-        <a 
-          href="tel:010-1234567" 
-          className="font-bold underline hover:no-underline ml-1"
-        >
-          010-1234567
-        </a>
+        <span className="font-bold ml-1">
+          Hier komt jouw telefoonnummer
+        </span>
       </div>
     </div>
   )

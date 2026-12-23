@@ -60,14 +60,14 @@ export function Footer() {
             
             {/* Contact Info */}
             <div className="space-y-3">
-              <a href="mailto:info@techsolutionsutrecht.nl" className="flex items-center gap-3 text-white/70 hover:text-terracotta transition-colors">
+              <div className="flex items-center gap-3 text-white/70">
                 <Mail className="w-5 h-5" />
-                <span>info@techsolutionsutrecht.nl</span>
-              </a>
-              <a href="tel:+31205550199" className="flex items-center gap-3 text-white/70 hover:text-terracotta transition-colors">
+                <span>Hier komt jouw e-mailadres</span>
+              </div>
+              <div className="flex items-center gap-3 text-white/70">
                 <Phone className="w-5 h-5" />
-                <span>+31 20 555 0199</span>
-              </a>
+                <span>Hier komt jouw telefoonnummer</span>
+              </div>
               <div className="flex items-center gap-3 text-white/70">
                 <MapPin className="w-5 h-5" />
                 <span>Prinsengracht 456, 1017 KE Amsterdam</span>

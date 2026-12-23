@@ -35,11 +35,11 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#d4af37]" />
-                +31 20 123 4567
+                Hier komt jouw telefoonnummer
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#d4af37]" />
-                demo@techsolutionsutrecht.nl
+                Hier komt jouw e-mailadres
               </li>
             </ul>
           </div>

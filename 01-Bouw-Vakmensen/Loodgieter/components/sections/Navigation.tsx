@@ -77,13 +77,10 @@ export function Navigation() {
 
             {/* CTA Button */}
             <div className="hidden lg:flex items-center gap-4">
-              <a
-                href="tel:010-1234567"
-                className="flex items-center gap-2 text-water-blue font-semibold hover:text-deep-navy transition-colors phone-shake"
-              >
+              <div className="hidden xl:flex items-center gap-2 text-water-blue font-semibold">
                 <Phone className="w-4 h-4" />
-                010-1234567
-              </a>
+                Hier komt jouw telefoonnummer
+              </div>
               <Link
                 href="/#contact"
                 className="bg-water-blue text-white px-5 py-2.5 rounded-full font-semibold hover:shadow-lg hover:shadow-water-blue/30 transition-all"
@@ -130,16 +127,15 @@ export function Navigation() {
                   </Link>
                 </motion.div>
               ))}
-              <motion.a
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                href="tel:010-1234567"
-                className="mt-4 bg-emergency-orange text-white py-4 rounded-xl text-center font-bold text-lg flex items-center justify-center gap-2"
+                className="mt-4 text-deep-navy py-4 text-center font-bold text-lg flex items-center justify-center gap-2"
               >
                 <Phone className="w-5 h-5" />
-                Bel 010-1234567
-              </motion.a>
+                Hier komt jouw telefoonnummer
+              </motion.div>
             </nav>
           </motion.div>
         )}
