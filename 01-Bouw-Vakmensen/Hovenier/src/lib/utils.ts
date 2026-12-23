@@ -19,8 +19,6 @@ export const demoContact = {
   email: "Hier komt jouw e-mailadres",
   emailRaw: "Hier komt jouw e-mailadres",
   address: "DEMO Straat 45, 5678 AB Amsterdam (Voorbeeldadres)",
-  kvk: "12345678 (DEMO nummer)",
-  btw: "NL001234567B01 (Voorbeeld)",
 };
 
 export const seasons = {

@@ -200,22 +200,6 @@ export default function ContactPage() {
                   ))}
                 </div>
               </div>
-
-              {/* KVK/BTW */}
-              <div className="bg-amber-50 rounded-2xl p-6 border border-amber-200">
-                <h4 className="font-medium text-amber-900 mb-3 flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5" />
-                  Bedrijfsgegevens (DEMO)
-                </h4>
-                <div className="space-y-2 text-sm">
-                  <p className="text-amber-800">
-                    <span className="font-medium">KVK:</span> {demoContact.kvk}
-                  </p>
-                  <p className="text-amber-800">
-                    <span className="font-medium">BTW:</span> {demoContact.btw}
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
         </div>

@@ -22,8 +22,6 @@ export const demoContact = {
   phoneRaw: 'Hier komt jouw telefoonnummer',
   email: 'Hier komt jouw e-mailadres',
   address: 'DEMO Straat 12, 2585 AB Den Haag (Voorbeeldadres)',
-  kvk: '12345678 (DEMO nummer)',
-  btw: 'NL001234567B01 (Voorbeeld)',
   hours: 'Ma-Vr: 08:00 - 17:00',
 }
 

@@ -124,21 +124,6 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-
-              {/* Business info */}
-              <div className="mt-8 p-6 bg-gray-100 rounded-xl">
-                <h3 className="font-semibold text-gray-900 mb-4">Bedrijfsgegevens (DEMO)</h3>
-                <dl className="space-y-2 text-sm">
-                  <div className="flex justify-between">
-                    <dt className="text-gray-500">KVK-nummer:</dt>
-                    <dd className="font-medium text-gray-900">{demoContact.kvk}</dd>
-                  </div>
-                  <div className="flex justify-between">
-                    <dt className="text-gray-500">BTW-nummer:</dt>
-                    <dd className="font-medium text-gray-900">{demoContact.btw}</dd>
-                  </div>
-                </dl>
-              </div>
             </motion.div>
 
             {/* Contact form */}

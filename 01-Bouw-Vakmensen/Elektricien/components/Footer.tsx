@@ -91,12 +91,6 @@ export default function Footer() {
               </li>
             </ul>
             
-            <div className="mt-4 pt-4 border-t border-electric-800">
-              <div className="text-sm text-gray-500">
-                <p>KVK: 12345678 (DEMO)</p>
-                <p>BTW: NL001234567B01 (DEMO)</p>
-              </div>
-            </div>
           </div>
 
           {/* Emergency CTA */}

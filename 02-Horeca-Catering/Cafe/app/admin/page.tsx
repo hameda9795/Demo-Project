@@ -380,10 +380,6 @@ export default function AdminPage() {
               <p className="font-semibold text-espresso-900">Contact</p>
               <p className="text-sm text-espresso-500">{DEMO_CONTACT.phone}</p>
             </div>
-            <div className="p-4">
-              <p className="font-semibold text-espresso-900">KVK Nummer</p>
-              <p className="text-sm text-espresso-500">{DEMO_CONTACT.kvk}</p>
-            </div>
           </div>
 
           <motion.button

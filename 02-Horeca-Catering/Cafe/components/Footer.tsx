@@ -21,9 +21,6 @@ export function Footer() {
               <li className="text-espresso-200">{DEMO_CONTACT.address}</li>
               <li className="text-espresso-200">{DEMO_CONTACT.phone}</li>
               <li className="text-espresso-200">{DEMO_CONTACT.email}</li>
-              <li className="text-espresso-300 text-xs mt-2">
-                KVK: {DEMO_CONTACT.kvk}
-              </li>
             </ul>
           </div>
 

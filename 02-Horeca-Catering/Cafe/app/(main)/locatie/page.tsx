@@ -159,7 +159,6 @@ export default function LocationPage() {
           <p className="text-amber-800 text-sm font-semibold mb-1">⚠️ DEMO WEBSITE</p>
           <p className="text-amber-700 text-sm">
             Alle contactgegevens en locatiegegevens op deze pagina zijn fictief en uitsluitend bedoeld als voorbeeld. 
-            KVK: {DEMO_CONTACT.kvk}
           </p>
         </div>
       </div>

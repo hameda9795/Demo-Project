@@ -135,10 +135,6 @@ export function Footer() {
             <p>
               © {new Date().getFullYear()} Perfect Stucwerk (DEMO). Alle rechten voorbehouden.
             </p>
-            <div className="flex items-center gap-6">
-              <span>KVK: 12345678 (DEMO)</span>
-              <span>BTW: NL001234567B01 (Voorbeeld)</span>
-            </div>
           </div>
           <p className="text-center text-xs text-stone-600 mt-4">
             Dit is een voorbeeld website. Contact opnemen voor dit project:{' '}

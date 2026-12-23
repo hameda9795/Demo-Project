@@ -12,7 +12,6 @@ export const DEMO_CONTACT = {
   phone: 'Hier komt jouw telefoonnummer',
   email: 'Hier komt jouw e-mailadres',
   address: 'DEMO Oudegracht 45, 3511 AP Utrecht (Voorbeeldadres)',
-  kvk: '12345678 (DEMO nummer)',
   disclaimer: 'DIT IS EEN DEMO WEBSITE - Alle gegevens zijn fictief',
 } as const;
 

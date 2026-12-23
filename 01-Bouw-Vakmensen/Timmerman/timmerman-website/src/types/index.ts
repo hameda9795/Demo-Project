@@ -192,8 +192,6 @@ export interface ContactInfo {
   phone: string;
   email: string;
   address: string;
-  kvk: string;
-  btw: string;
   hours: {
     weekdays: string;
     saturday: string;

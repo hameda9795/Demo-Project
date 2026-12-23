@@ -203,6 +203,5 @@ export interface DemoContactInfo {
   phone: string;
   email: string;
   address: string;
-  kvk: string;
   disclaimer: string;
 }
