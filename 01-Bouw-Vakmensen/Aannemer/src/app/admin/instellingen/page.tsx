@@ -99,7 +99,10 @@ export default function AdminSettingsPage() {
               <h3 className="font-heading font-bold text-white text-lg">Beveiliging</h3>
             </div>
 
-            <div className="space-y-4">
+            <p id="demo-form-instellingen" className="mb-4 text-sm font-medium text-white">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-instellingen" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <label className="block text-white/70 text-sm mb-2">Huidig wachtwoord</label>
                 <input
@@ -116,7 +119,7 @@ export default function AdminSettingsPage() {
                   placeholder="••••••••"
                 />
               </div>
-            </div>
+            </fieldset>
           </motion.div>
 
           {/* Website Settings */}
@@ -182,7 +185,7 @@ export default function AdminSettingsPage() {
           transition={{ delay: 0.4 }}
           className="mt-8 flex justify-end"
         >
-          <button className="flex items-center gap-2 px-6 py-3 bg-safety text-white font-semibold rounded-xl hover:bg-safety-dark transition-colors">
+          <button type="button" disabled aria-describedby="demo-form-instellingen" className="flex items-center gap-2 px-6 py-3 bg-safety text-white font-semibold rounded-xl hover:bg-safety-dark transition-colors disabled:opacity-60">
             <Save size={18} />
             Instellingen Opslaan
           </button>

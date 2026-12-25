@@ -37,6 +37,11 @@ export default function RootLayout({
   return (
     <html lang="nl" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="font-body antialiased bg-offwhite">
+        <div className="relative z-10 bg-charcoal [body:has(header.fixed)_&]:pt-16 lg:[body:has(header.fixed)_&]:pl-20 xl:[body:has(header.fixed)_&]:pl-64 [body:has(aside.fixed:not(.hidden))_&]:pl-64">
+          <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed [overflow-wrap:anywhere] text-white">
+            Dit is een demowebsite van TechSolutionsUtrecht. Bouwbedrijf Van den Berg is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+          </p>
+        </div>
         <DeviceProvider>
           {children}
         </DeviceProvider>

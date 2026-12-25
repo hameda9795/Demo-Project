@@ -36,22 +36,11 @@ export default function AdminPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [loginError, setLoginError] = useState('');
   const [activeTab, setActiveTab] = useState('dashboard');
   const [busyness, setBusyness] = useState<BusynessLevel>('busy');
   const [orders, setOrders] = useState(DEMO_ORDERS);
 
   // Handle login
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (username === 'demo' && password === 'demo123') {
-      setIsLoggedIn(true);
-      setLoginError('');
-    } else {
-      setLoginError('Ongeldige inloggegevens. Gebruik demo/demo123');
-    }
-  };
-
   // Handle order status update
   const updateOrderStatus = (orderId: string) => {
     setOrders(prev => prev.map(order => 
@@ -78,7 +67,11 @@ export default function AdminPage() {
             <p className="text-espresso-500 text-sm mt-1">De Gouden Boon Dashboard</p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-login" className="mb-4 text-sm font-medium">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
             <div>
               <label className="block text-sm font-medium text-espresso-700 mb-1">
                 Gebruikersnaam
@@ -104,10 +97,6 @@ export default function AdminPage() {
               />
             </div>
 
-            {loginError && (
-              <p className="text-red-500 text-sm text-center">{loginError}</p>
-            )}
-
             <motion.button
               whileTap={{ scale: 0.95 }}
               type="submit"
@@ -115,7 +104,15 @@ export default function AdminPage() {
             >
               Inloggen
             </motion.button>
+            </fieldset>
           </form>
+          <button
+            type="button"
+            onClick={() => setIsLoggedIn(true)}
+            className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+          >
+            Demo bekijken
+          </button>
 
           <p className="text-center text-xs text-espresso-400 mt-6">
             Gebruik: demo / demo123

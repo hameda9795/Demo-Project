@@ -175,6 +175,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className="font-body antialiased bg-cloud-white text-storm-gray">
+        <div className="relative z-10 bg-dark-slate [body:has(header.fixed)_&]:pt-20 md:[body:has(header.fixed)_&]:pt-[84px] lg:[body:has(header.fixed)_&]:pt-[92px]">
+          <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed text-white">
+            Dit is een demowebsite van TechSolutionsUtrecht. Dakwerken Van der Berg is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+          </p>
+        </div>
         {children}
       </body>
     </html>

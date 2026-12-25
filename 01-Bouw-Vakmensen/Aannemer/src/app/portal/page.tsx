@@ -248,8 +248,11 @@ function ChatTab({ newMessage, setNewMessage }: { newMessage: string; setNewMess
       </div>
 
       {/* Input */}
-      <div className="p-4 border-t">
-        <div className="flex gap-2">
+      <div role="group" aria-label="Bericht" className="p-4 border-t">
+        <p id="demo-form-bericht" className="mb-2 text-sm font-medium text-navy">
+          Dit formulier is een voorbeeld en verstuurt niets.
+        </p>
+        <fieldset disabled aria-describedby="demo-form-bericht" className="min-w-0 flex gap-2 opacity-60">
           <input
             type="text"
             value={newMessage}
@@ -260,7 +263,7 @@ function ChatTab({ newMessage, setNewMessage }: { newMessage: string; setNewMess
           <button className="px-6 py-3 bg-safety text-white rounded-xl hover:bg-safety-dark transition-colors">
             <Send size={20} />
           </button>
-        </div>
+        </fieldset>
       </div>
     </motion.div>
   )

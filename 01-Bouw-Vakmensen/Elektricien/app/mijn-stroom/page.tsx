@@ -49,11 +49,6 @@ export default function ClientPortal() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoggedIn(true)
-  }
-
   if (!isLoggedIn) {
     return (
       <div className="min-h-screen bg-circuit-dark flex items-center justify-center p-4">
@@ -73,7 +68,11 @@ export default function ClientPortal() {
               <p className="text-gray-400 mt-2">Klantenportaal Stroom & Veiligheid</p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-login" className="mb-4 text-sm font-medium text-white">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <label className="block text-sm font-medium text-gray-400 mb-1">E-mailadres</label>
                 <input
@@ -103,7 +102,15 @@ export default function ClientPortal() {
               >
                 Inloggen
               </button>
+              </fieldset>
             </form>
+            <button
+              type="button"
+              onClick={() => setIsLoggedIn(true)}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity text-white"
+            >
+              Demo bekijken
+            </button>
 
             <p className="text-center text-gray-500 text-sm mt-6">
               Demo - gebruik willekeurige gegevens
@@ -117,7 +124,7 @@ export default function ClientPortal() {
   return (
     <div className="min-h-screen bg-circuit-dark">
       {/* Header */}
-      <header className="bg-circuit-dark border-b border-electric-800 sticky top-8 z-30">
+      <header className="bg-circuit-dark border-b border-electric-800 sticky top-0 z-30">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">

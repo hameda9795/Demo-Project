@@ -50,6 +50,9 @@ export default function RootLayout({
   return (
     <html lang="nl" className={nunito.variable}>
       <body className={`${nunito.className} antialiased bg-cream-50 text-espresso-900`}>
+        <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-espresso-900 text-white">
+          Dit is een demowebsite van TechSolutionsUtrecht. De Gouden Boon is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+        </p>
         {children}
       </body>
     </html>

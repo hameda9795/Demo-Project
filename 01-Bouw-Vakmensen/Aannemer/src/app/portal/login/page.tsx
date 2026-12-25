@@ -8,12 +8,8 @@ import { User, Lock, Eye, EyeOff } from 'lucide-react'
 export default function PortalLoginPage() {
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
-    await new Promise(resolve => setTimeout(resolve, 1000))
+  const openDemo = () => {
     localStorage.setItem('portal-auth', 'true')
     router.push('/portal/')
   }
@@ -35,7 +31,11 @@ export default function PortalLoginPage() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-login" className="mb-4 text-sm font-medium">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-6 opacity-60">
             <div>
               <label className="block text-navy text-sm font-medium mb-2">E-mail</label>
               <div className="relative">
@@ -69,12 +69,19 @@ export default function PortalLoginPage() {
 
             <button
               type="submit"
-              disabled={isLoading}
               className="w-full bg-safety text-white font-heading font-bold py-4 rounded-xl hover:bg-safety-dark transition-colors disabled:opacity-50"
             >
-              {isLoading ? 'Inloggen...' : 'Inloggen'}
+              Inloggen
             </button>
+            </fieldset>
           </form>
+          <button
+            type="button"
+            onClick={openDemo}
+            className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+          >
+            Demo bekijken
+          </button>
 
           <div className="mt-6 text-center">
             <a href="/" className="text-concrete hover:text-navy text-sm">

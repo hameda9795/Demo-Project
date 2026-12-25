@@ -34,8 +34,8 @@ export function Navigation() {
         className={cn(
           'fixed left-0 right-0 z-40 transition-all duration-300',
           isScrolled
-            ? 'top-8 bg-white/80 backdrop-blur-md shadow-soft'
-            : 'top-8 bg-transparent'
+            ? 'top-0 bg-white/80 backdrop-blur-md shadow-soft'
+            : 'top-0 bg-transparent'
         )}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
@@ -111,7 +111,7 @@ export function Navigation() {
             
             {/* Menu Panel */}
             <motion.div
-              className="absolute top-28 left-4 right-4 bg-white rounded-3xl shadow-2xl p-6"
+              className="absolute top-20 left-4 right-4 bg-white rounded-3xl shadow-2xl p-6"
               initial={{ opacity: 0, y: -20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 0.95 }}

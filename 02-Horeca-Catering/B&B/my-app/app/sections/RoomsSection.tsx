@@ -180,30 +180,34 @@ export default function RoomsSection() {
                 </p>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-                <div className="flex items-center gap-2 px-4 py-3 bg-soft-linen rounded-xl">
-                  <Calendar className="w-5 h-5 text-coffee-brown/40" />
-                  <input
-                    type="date"
-                    className="bg-transparent text-coffee-brown text-sm outline-none"
-                    placeholder="Check-in"
-                  />
-                </div>
-                <div className="flex items-center gap-2 px-4 py-3 bg-soft-linen rounded-xl">
-                  <Calendar className="w-5 h-5 text-coffee-brown/40" />
-                  <input
-                    type="date"
-                    className="bg-transparent text-coffee-brown text-sm outline-none"
-                    placeholder="Check-out"
-                  />
-                </div>
-                <button 
-                  className="px-6 py-3 bg-strawberry-jam text-white font-medium rounded-xl hover:bg-strawberry-jam/90 transition-colors whitespace-nowrap flex items-center justify-center gap-2"
-                  onClick={() => setShowBooking(true)}
-                >
-                  <Check className="w-4 h-4" />
-                  Check beschikbaarheid
-                </button>
+              <div role="group" aria-label="Beschikbaarheid">
+                <p id="demo-form-beschikbaarheid" className="mb-4 text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-beschikbaarheid" className="min-w-0 flex flex-col sm:flex-row gap-3 w-full lg:w-auto opacity-60">
+                  <div className="flex items-center gap-2 px-4 py-3 bg-soft-linen rounded-xl">
+                    <Calendar className="w-5 h-5 text-coffee-brown/40" />
+                    <input
+                      type="date"
+                      className="bg-transparent text-coffee-brown text-sm outline-none"
+                      placeholder="Check-in"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2 px-4 py-3 bg-soft-linen rounded-xl">
+                    <Calendar className="w-5 h-5 text-coffee-brown/40" />
+                    <input
+                      type="date"
+                      className="bg-transparent text-coffee-brown text-sm outline-none"
+                      placeholder="Check-out"
+                    />
+                  </div>
+                  <button
+                    className="px-6 py-3 bg-strawberry-jam text-white font-medium rounded-xl hover:bg-strawberry-jam/90 transition-colors whitespace-nowrap flex items-center justify-center gap-2"
+                  >
+                    <Check className="w-4 h-4" />
+                    Check beschikbaarheid
+                  </button>
+                </fieldset>
               </div>
             </div>
           </div>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { Inter, Rajdhani } from "next/font/google"
 import "./globals.css"
-import DemoWatermark from "@/components/DemoWatermark"
 import Navigation from "@/components/Navigation"
 import Footer from "@/components/Footer"
 import FloatingCTA from "@/components/FloatingCTA"
@@ -31,7 +30,9 @@ export default function RootLayout({
   return (
     <html lang="nl" className="scroll-smooth">
       <body className={`${inter.variable} ${rajdhani.variable} font-body bg-circuit-dark text-white`}>
-        <DemoWatermark />
+        <p id="demo-notice" className="relative z-10 py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-red-700 text-white">
+          Dit is een demowebsite van TechSolutionsUtrecht. Stroom & Veiligheid Elektro is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+        </p>
         <Navigation />
         <main className="min-h-screen">
           {children}

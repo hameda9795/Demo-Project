@@ -198,6 +198,9 @@ function ReportModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
             </button>
           </div>
 
+          <p id="demo-form-melding" className="mb-4 text-sm font-medium text-storm-gray">
+            Dit formulier is een voorbeeld en verstuurt niets.
+          </p>
           <div className="grid grid-cols-2 gap-4 mb-6">
             {reportTypes.map((type) => (
               <button
@@ -219,7 +222,7 @@ function ReportModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
           </div>
 
           {selectedType && (
-            <div className="space-y-4">
+            <fieldset disabled aria-describedby="demo-form-melding" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <label className="block text-sm font-semibold text-storm-gray mb-2">
                   Beschrijving
@@ -234,12 +237,12 @@ function ReportModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
                 <label className="block text-sm font-semibold text-storm-gray mb-2">
                   Foto&apos;s (optioneel)
                 </label>
-                <div className="border-2 border-dashed border-storm-gray/20 rounded-xl p-6 text-center hover:border-safety-orange/50 transition-colors cursor-pointer">
+                <div className="border-2 border-dashed border-storm-gray/20 rounded-xl p-6 text-center hover:border-safety-orange/50 transition-colors">
                   <ImageIcon className="w-8 h-8 text-storm-gray/30 mx-auto mb-2" />
                   <p className="text-sm text-storm-gray/50">Klik om foto&apos;s te uploaden</p>
                 </div>
               </div>
-            </div>
+            </fieldset>
           )}
 
           <div className="flex gap-3 mt-6">
@@ -250,7 +253,9 @@ function ReportModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
               Annuleren
             </button>
             <button
-              disabled={!selectedType}
+              type="button"
+              disabled
+              aria-describedby="demo-form-melding"
               className="flex-1 py-3 bg-safety-orange text-white font-semibold rounded-xl hover:bg-safety-orange/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Melding versturen

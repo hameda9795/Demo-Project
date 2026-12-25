@@ -45,32 +45,12 @@ export default function PortalPage() {
   const [loginData, setLoginData] = useState({ email: "", password: "" });
   const [showChat, setShowChat] = useState(false);
   const [chatMessage, setChatMessage] = useState("");
-  const [messages, setMessages] = useState([
+  const [messages] = useState([
     { sender: "timmerman", text: "Hallo! Uw kast is nu in de afwerkingsfase. De eerste laag lak is aangebracht.", time: "Gisteren, 16:30" },
   ]);
 
   // Use first demo project
   const project = CUSTOMER_PROJECTS[0];
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Demo login - accepts any input
-    setIsLoggedIn(true);
-  };
-
-  const handleSendMessage = () => {
-    if (!chatMessage.trim()) return;
-    setMessages([...messages, { sender: "klant", text: chatMessage, time: "Nu" }]);
-    setChatMessage("");
-    // Auto-reply after 1 second
-    setTimeout(() => {
-      setMessages(prev => [...prev, { 
-        sender: "timmerman", 
-        text: "Bedankt voor uw bericht. Ik antwoord zo spoedig mogelijk.", 
-        time: "Nu" 
-      }]);
-    }, 1000);
-  };
 
   // Calculate days until delivery
   const deliveryDate = new Date(project.estimatedDelivery);
@@ -105,7 +85,11 @@ export default function PortalPage() {
               </p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-login" className="mb-4 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <label className="block text-sm font-medium text-[#3E2723] mb-2">
                   E-mailadres
@@ -137,7 +121,15 @@ export default function PortalPage() {
               >
                 Inloggen
               </button>
+              </fieldset>
             </form>
+            <button
+              type="button"
+              onClick={() => setIsLoggedIn(true)}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+            >
+              Demo bekijken
+            </button>
 
             <p className="text-center text-[#4A5568]/60 text-xs mt-6">
               DEMO: Vul willekeurige gegevens in
@@ -377,21 +369,25 @@ export default function PortalPage() {
               </div>
 
               {/* Chat Input */}
-              <div className="p-4 bg-white border-t border-[#8B5A2B]/10 flex gap-2">
-                <input
-                  type="text"
-                  value={chatMessage}
-                  onChange={(e) => setChatMessage(e.target.value)}
-                  onKeyPress={(e) => e.key === "Enter" && handleSendMessage()}
-                  placeholder="Typ een bericht..."
-                  className="flex-1 px-4 py-2 border border-[#8B5A2B]/20 rounded-lg focus:border-[#8B5A2B] focus:outline-none"
-                />
-                <button
-                  onClick={handleSendMessage}
-                  className="px-4 py-2 bg-[#8B5A2B] text-white rounded-lg hover:bg-[#6B4423] transition-colors"
-                >
-                  <Send className="w-5 h-5" />
-                </button>
+              <div role="group" aria-label="Bericht" className="p-4 bg-white border-t border-[#8B5A2B]/10">
+                <p id="demo-form-bericht" className="mb-2 text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-bericht" className="min-w-0 flex gap-2 opacity-60">
+                  <input
+                    type="text"
+                    value={chatMessage}
+                    onChange={(e) => setChatMessage(e.target.value)}
+                    placeholder="Typ een bericht..."
+                    className="flex-1 px-4 py-2 border border-[#8B5A2B]/20 rounded-lg focus:border-[#8B5A2B] focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    className="px-4 py-2 bg-[#8B5A2B] text-white rounded-lg hover:bg-[#6B4423] transition-colors"
+                  >
+                    <Send className="w-5 h-5" />
+                  </button>
+                </fieldset>
               </div>
             </motion.div>
           </motion.div>

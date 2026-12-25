@@ -56,11 +56,6 @@ export default function CustomerPortalPage() {
   const [activeTab, setActiveTab] = useState('overzicht')
   const [expandedHistory, setExpandedHistory] = useState<string | null>(null)
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoggedIn(true)
-  }
-
   // Login screen
   if (!isLoggedIn) {
     return (
@@ -82,7 +77,11 @@ export default function CustomerPortalPage() {
             </p>
           </div>
           
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-login" className="mb-4 text-sm font-medium">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Email
@@ -109,7 +108,15 @@ export default function CustomerPortalPage() {
             >
               Inloggen
             </button>
+            </fieldset>
           </form>
+          <button
+            type="button"
+            onClick={() => setIsLoggedIn(true)}
+            className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+          >
+            Demo bekijken
+          </button>
           
           <p className="text-center text-sm text-gray-400 mt-6">
             <a href="#" className="text-water-blue hover:underline">

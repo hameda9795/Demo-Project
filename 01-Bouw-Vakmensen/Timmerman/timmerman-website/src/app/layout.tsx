@@ -112,6 +112,11 @@ export default function RootLayout({
         
         {/* Main Content Area */}
         <main className="relative z-10">
+          <div className="relative z-10 pt-[84px]">
+            <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-[#3E2723] text-[#F5F5DC]">
+              Dit is een demowebsite van TechSolutionsUtrecht. Van den Berg Timmerwerken is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+            </p>
+          </div>
           {children}
         </main>
         

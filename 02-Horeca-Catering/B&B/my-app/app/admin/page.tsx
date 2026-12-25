@@ -12,12 +12,10 @@ import {
 import { demoBookings, guestbookEntries } from '@/lib/data'
 
 // Admin auth check (demo)
-const ADMIN_CREDENTIALS = { username: 'demo', password: 'demo123' }
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [loginForm, setLoginForm] = useState({ username: '', password: '' })
-  const [loginError, setLoginError] = useState('')
   const [activeTab, setActiveTab] = useState('dashboard')
 
   // Check for existing session
@@ -28,16 +26,9 @@ export default function AdminPage() {
     }
   }, [])
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (loginForm.username === ADMIN_CREDENTIALS.username && 
-        loginForm.password === ADMIN_CREDENTIALS.password) {
-      setIsAuthenticated(true)
-      localStorage.setItem('paradijs-admin', 'authenticated')
-      setLoginError('')
-    } else {
-      setLoginError('Ongeldige gebruikersnaam of wachtwoord')
-    }
+  const openDemo = () => {
+    setIsAuthenticated(true)
+    localStorage.setItem('paradijs-admin', 'authenticated')
   }
 
   const handleLogout = () => {
@@ -47,7 +38,7 @@ export default function AdminPage() {
   }
 
   if (!isAuthenticated) {
-    return <LoginScreen form={loginForm} setForm={setLoginForm} onSubmit={handleLogin} error={loginError} />
+    return <LoginScreen form={loginForm} setForm={setLoginForm} onOpenDemo={openDemo} />
   }
 
   return (
@@ -136,13 +127,11 @@ export default function AdminPage() {
 function LoginScreen({ 
   form, 
   setForm, 
-  onSubmit, 
-  error 
+  onOpenDemo
 }: { 
   form: { username: string; password: string }
   setForm: React.Dispatch<React.SetStateAction<{ username: string; password: string }>>
-  onSubmit: (e: React.FormEvent) => void
-  error: string 
+  onOpenDemo: () => void
 }) {
   return (
     <div className="min-h-screen bg-creamy-egg flex items-center justify-center p-4">
@@ -163,14 +152,11 @@ function LoginScreen({
           </p>
         </div>
 
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 text-red-600 rounded-xl text-sm flex items-center gap-2">
-            <AlertCircle className="w-4 h-4" />
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={onSubmit} className="space-y-4">
+        <form onSubmit={(e) => e.preventDefault()}>
+          <p id="demo-form-login" className="mb-4 text-sm font-medium">
+            Dit formulier is een voorbeeld en verstuurt niets.
+          </p>
+          <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
           <div>
             <label className="block text-sm font-medium text-coffee-brown mb-2">
               Gebruikersnaam
@@ -201,7 +187,15 @@ function LoginScreen({
           >
             Inloggen
           </button>
+          </fieldset>
         </form>
+        <button
+          type="button"
+          onClick={onOpenDemo}
+          className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+        >
+          Demo bekijken
+        </button>
 
         <div className="mt-6 p-4 bg-creamy-egg rounded-xl">
           <p className="text-xs text-coffee-brown/60 text-center">

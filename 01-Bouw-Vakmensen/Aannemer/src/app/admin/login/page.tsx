@@ -13,22 +13,13 @@ import { Building2, Eye, EyeOff, Lock, User } from 'lucide-react'
 export default function AdminLoginPage() {
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
   const [formData, setFormData] = useState({
     username: 'demo',
     password: 'demo123',
   })
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
-    
-    // Simulate login
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    // Save to localStorage
+  const openDemo = () => {
     localStorage.setItem('admin-auth', 'true')
-    
     router.push('/admin/')
   }
 
@@ -84,7 +75,11 @@ export default function AdminLoginPage() {
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-login" className="mb-4 text-sm font-medium text-white">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-6 opacity-60">
             {/* Username */}
             <div>
               <label className="block text-white/70 text-sm mb-2">Gebruikersnaam</label>
@@ -134,19 +129,19 @@ export default function AdminLoginPage() {
             {/* Submit Button */}
             <button
               type="submit"
-              disabled={isLoading}
               className="w-full bg-safety text-white font-heading font-bold py-4 rounded-xl hover:bg-safety-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
-              {isLoading ? (
-                <>
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Inloggen...
-                </>
-              ) : (
-                'Inloggen'
-              )}
+              Inloggen
             </button>
+            </fieldset>
           </form>
+          <button
+            type="button"
+            onClick={openDemo}
+            className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity text-white"
+          >
+            Demo bekijken
+          </button>
 
           {/* Back Link */}
           <div className="mt-6 text-center">

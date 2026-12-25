@@ -41,7 +41,11 @@ export default function ContactPage() {
               <h2 className="font-heading font-bold text-2xl text-navy mb-6">
                 Stuur ons een bericht
               </h2>
-              <form className="space-y-6">
+              <form onSubmit={(e) => e.preventDefault()}>
+                <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-navy text-sm font-medium mb-2">Naam *</label>
@@ -93,6 +97,7 @@ export default function ContactPage() {
                   <Send size={18} className="mr-2" />
                   Versturen
                 </Button>
+                </fieldset>
               </form>
             </motion.div>
 

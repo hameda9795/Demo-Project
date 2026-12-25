@@ -17,25 +17,8 @@ export default function CustomerLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setIsLoading(true);
-
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    // Demo login - accept any email with @ and password > 3
-    if (email.includes("@") && password.length > 3) {
-      router.push("/mijn-dak/dashboard/");
-    } else {
-      setError("Ongeldig e-mailadres of wachtwoord");
-      setIsLoading(false);
-    }
-  };
+  const openDemo = () => router.push("/mijn-dak/dashboard/");
 
   return (
     <div className="min-h-screen bg-cloud-white flex items-center justify-center p-4">
@@ -62,17 +45,11 @@ export default function CustomerLogin() {
             Inloggen
           </h2>
 
-          {error && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-6 p-4 bg-emergency-red/10 border-2 border-emergency-red/20 rounded-xl text-emergency-red text-sm"
-            >
-              {error}
-            </motion.div>
-          )}
-
-          <form onSubmit={handleLogin} className="space-y-5">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-login" className="mb-4 text-sm font-medium">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-5 opacity-60">
             {/* Email */}
             <div>
               <label className="block text-sm font-semibold text-storm-gray mb-2">
@@ -121,20 +98,19 @@ export default function CustomerLogin() {
             {/* Submit */}
             <button
               type="submit"
-              disabled={isLoading}
               className="w-full py-4 bg-safety-orange text-white font-heading font-bold rounded-xl hover:bg-safety-orange/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoading ? (
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                  className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full mx-auto"
-                />
-              ) : (
-                "Inloggen"
-              )}
+              Inloggen
             </button>
+            </fieldset>
           </form>
+          <button
+            type="button"
+            onClick={openDemo}
+            className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+          >
+            Demo bekijken
+          </button>
 
           {/* Forgot Password */}
           <div className="mt-6 text-center">

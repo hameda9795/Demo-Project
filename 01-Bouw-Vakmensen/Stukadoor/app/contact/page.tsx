@@ -140,7 +140,11 @@ export default function ContactPage() {
                 Stuur een bericht (DEMO)
               </h2>
               
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <form onSubmit={(e) => e.preventDefault()}>
+                <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-stone-700 mb-2">
@@ -243,6 +247,7 @@ export default function ContactPage() {
                 >
                   Bericht versturen (DEMO - Werkt niet)
                 </button>
+                </fieldset>
               </form>
             </div>
           </motion.div>

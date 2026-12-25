@@ -48,18 +48,7 @@ export default function ClientPortalPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [loginError, setLoginError] = useState('')
   const [activeTab, setActiveTab] = useState('overview')
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (email === DEMO_EMAIL && password === DEMO_PASSWORD) {
-      setIsLoggedIn(true)
-      setLoginError('')
-    } else {
-      setLoginError(`Ongeldige inloggegevens. Gebruik ${DEMO_EMAIL} / ${DEMO_PASSWORD}`)
-    }
-  }
 
   const completedStages = projectProgress.filter(p => p.completed).length
   const progressPercentage = (completedStages / projectProgress.length) * 100
@@ -90,7 +79,11 @@ export default function ClientPortalPage() {
               <p className="text-stone-500">Klantenportaal (DEMO)</p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-login" className="mb-4 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <label className="block text-sm font-medium text-stone-700 mb-2">
                   Email
@@ -117,9 +110,6 @@ export default function ClientPortalPage() {
                   placeholder={DEMO_PASSWORD}
                 />
               </div>
-              {loginError && (
-                <p className="text-red-600 text-sm">{loginError}</p>
-              )}
               <button
                 type="submit"
                 className="w-full py-3 bg-stone-800 text-white rounded-xl font-medium
@@ -127,7 +117,15 @@ export default function ClientPortalPage() {
               >
                 Inloggen
               </button>
+              </fieldset>
             </form>
+            <button
+              type="button"
+              onClick={() => setIsLoggedIn(true)}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+            >
+              Demo bekijken
+            </button>
           </div>
         </motion.div>
       </div>

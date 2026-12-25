@@ -20,18 +20,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
   const router = useRouter();
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (username === "demo" && password === "demo123") {
-      setIsLoggedIn(true);
-      setError("");
-    } else {
-      setError("Ongeldige inloggegevens. Gebruik demo / demo123");
-    }
-  };
 
   const handleLogout = () => {
     setIsLoggedIn(false);
@@ -57,13 +46,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="bg-forest-900 rounded-2xl p-8 border border-green-800">
             <h2 className="text-xl text-white font-medium mb-6">Inloggen</h2>
             
-            {error && (
-              <div className="mb-4 p-3 bg-red-900/50 border border-red-700 rounded-lg text-red-200 text-sm">
-                {error}
-              </div>
-            )}
-
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-login" className="mb-4 text-sm font-medium text-white">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <label className="block text-green-300 text-sm mb-2">Gebruikersnaam</label>
                 <input
@@ -92,7 +79,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   hover:bg-green-500 transition-colors">
                 Inloggen
               </button>
+              </fieldset>
             </form>
+            <button
+              type="button"
+              onClick={() => setIsLoggedIn(true)}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity text-white"
+            >
+              Demo bekijken
+            </button>
 
             <div className="mt-6 p-4 bg-green-900/30 rounded-lg border border-green-800">
               <p className="text-green-400 text-sm text-center">

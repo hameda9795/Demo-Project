@@ -127,13 +127,6 @@ export default function BlogPage() {
     return matchesCategory && matchesSearch;
   });
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle subscription
-    alert("Bedankt voor uw aanmelding!");
-    setEmail("");
-  };
-
   return (
     <main className="min-h-screen bg-cloud-white">
       {/* Header */}
@@ -298,7 +291,11 @@ export default function BlogPage() {
                 <p className="text-white/80 text-sm mb-4">
                   Ontvang onze gratis dakonderhoudschecklist in uw mailbox.
                 </p>
-                <form onSubmit={handleSubscribe} className="space-y-3">
+                <form onSubmit={(e) => e.preventDefault()}>
+                  <p id="demo-form-checklist" className="mb-4 rounded-lg bg-white px-3 py-2 text-sm font-medium text-storm-gray">
+                    Dit formulier is een voorbeeld en verstuurt niets.
+                  </p>
+                  <fieldset disabled aria-describedby="demo-form-checklist" className="min-w-0 space-y-3 opacity-60">
                   <input
                     type="email"
                     value={email}
@@ -312,6 +309,7 @@ export default function BlogPage() {
                   >
                     Download
                   </button>
+                  </fieldset>
                 </form>
               </div>
             </div>
@@ -392,7 +390,11 @@ export default function BlogPage() {
           <p className="text-white/70 mb-8">
             Schrijf u in voor onze nieuwsbrief en ontvang maandelijks tips en advies over dakonderhoud.
           </p>
-          <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-nieuwsbrief" className="mb-4 text-sm font-medium text-white">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-nieuwsbrief" className="min-w-0 flex flex-col sm:flex-row gap-4 max-w-md mx-auto opacity-60">
             <input
               type="email"
               placeholder="Uw e-mailadres"
@@ -404,6 +406,7 @@ export default function BlogPage() {
             >
               Inschrijven
             </button>
+            </fieldset>
           </form>
         </div>
       </section>

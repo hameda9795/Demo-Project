@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from 'lucide-react'
+import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react'
 import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
 import { Button } from '@/components/ui/Button'
@@ -13,7 +13,6 @@ import { Button } from '@/components/ui/Button'
  * Includes validation feedback and success state
  */
 export function Contact() {
-  const [isSubmitted, setIsSubmitted] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -22,16 +21,6 @@ export function Contact() {
     message: '',
     privacy: false,
   })
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Simulate form submission
-    setIsSubmitted(true)
-    setTimeout(() => {
-      setIsSubmitted(false)
-      setFormData({ name: '', email: '', phone: '', service: '', message: '', privacy: false })
-    }, 3000)
-  }
 
   const contactInfo = [
     { icon: Phone, label: 'Telefoon', value: 'Hier komt jouw telefoonnummer' },
@@ -71,24 +60,11 @@ export function Contact() {
             transition={{ duration: 0.6 }}
           >
             <div className="bg-white rounded-3xl p-8 shadow-lg">
-              {isSubmitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="text-center py-12"
-                >
-                  <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle className="w-8 h-8 text-green-600" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-deep-navy mb-2">
-                    Bedankt voor uw aanvraag!
-                  </h3>
-                  <p className="text-steel-gray">
-                    We nemen binnen 24 uur contact met u op.
+                <form onSubmit={(e) => e.preventDefault()}>
+                  <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                    Dit formulier is een voorbeeld en verstuurt niets.
                   </p>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                  <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <Input
                       label="Naam *"
@@ -163,8 +139,8 @@ export function Contact() {
                     Verstuur aanvraag
                     <Send className="w-4 h-4" />
                   </Button>
+                  </fieldset>
                 </form>
-              )}
             </div>
           </motion.div>
 

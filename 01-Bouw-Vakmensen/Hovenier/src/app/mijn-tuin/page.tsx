@@ -56,11 +56,6 @@ export default function MijnTuinPage() {
   const [email, setEmail] = useState("");
   const currentSeason = getCurrentSeason();
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoggedIn(true);
-  };
-
   if (!isLoggedIn) {
     return (
       <div className="min-h-screen bg-earth-50 flex items-center justify-center p-4">
@@ -76,7 +71,11 @@ export default function MijnTuinPage() {
           <div className="bg-white rounded-2xl p-8 shadow-nature">
             <h2 className="text-xl text-forest-900 font-medium mb-6">Inloggen</h2>
             
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-login" className="mb-4 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <label className="block text-sm font-medium text-forest-700 mb-2">
                   Email
@@ -109,7 +108,15 @@ export default function MijnTuinPage() {
                 <LogIn className="w-5 h-5" />
                 Inloggen
               </button>
+              </fieldset>
             </form>
+            <button
+              type="button"
+              onClick={() => setIsLoggedIn(true)}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+            >
+              Demo bekijken
+            </button>
 
             <div className="mt-6 p-4 bg-amber-50 rounded-xl border border-amber-200">
               <p className="text-amber-800 text-sm text-center">

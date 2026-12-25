@@ -3,7 +3,6 @@ import './globals.css'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { FloatingCTA } from '@/components/FloatingCTA'
-import { DemoBanner } from '@/components/DemoBanner'
 
 export const metadata: Metadata = {
   robots: "noindex",
@@ -20,7 +19,11 @@ export default function RootLayout({
   return (
     <html lang="nl">
       <body className="min-h-screen flex flex-col">
-        <DemoBanner />
+        <div className="bg-sand-50 pt-16 md:pt-20">
+          <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-stone-800 text-white">
+            Dit is een demowebsite van TechSolutionsUtrecht. Perfect Stucwerk is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+          </p>
+        </div>
         <Navigation />
         <main className="flex-grow">
           {children}

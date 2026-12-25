@@ -258,7 +258,10 @@ export default function AdminDashboardPage() {
             {/* Quick Quote Generator */}
             <div className="bg-gradient-to-r from-teal-500 to-teal-600 rounded-2xl p-6 text-white">
               <h2 className="text-lg font-bold mb-4">Snelle Offerte Calculator</h2>
-              <div className="grid sm:grid-cols-4 gap-4">
+              <p id="demo-form-calculator" className="mb-4 rounded-lg bg-white px-3 py-2 text-sm font-medium text-gray-900">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-calculator" className="min-w-0 grid sm:grid-cols-4 gap-4 opacity-60">
                 <div>
                   <label className="block text-sm text-teal-100 mb-1">Oppervlakte (m²)</label>
                   <input
@@ -288,7 +291,7 @@ export default function AdminDashboardPage() {
                     Bereken (DEMO)
                   </button>
                 </div>
-              </div>
+              </fieldset>
             </div>
           </div>
         </div>

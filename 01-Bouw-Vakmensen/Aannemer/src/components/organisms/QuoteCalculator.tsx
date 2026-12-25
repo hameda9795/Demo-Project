@@ -5,9 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
-import confetti from 'canvas-confetti'
 import { QuoteFormData } from '@/types'
-import { Building2, Home, Castle, ArrowRight, ArrowLeft, Check, Loader2 } from 'lucide-react'
+import { Building2, Home, Castle, ArrowRight, ArrowLeft, Check } from 'lucide-react'
 
 // Validation schema (Dutch)
 const quoteSchema = z.object({
@@ -48,16 +47,13 @@ const workTypes = [
 
 /**
  * Quote Calculator - Multi-step Form Wizard
- * Animated progress bar, step transitions, confetti on completion
+ * Animated progress bar, step transitions
  */
 export function QuoteCalculator() {
   const [currentStep, setCurrentStep] = useState(1)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isComplete, setIsComplete] = useState(false)
 
   const {
     control,
-    handleSubmit,
     watch,
     setValue,
     formState: { errors },
@@ -85,33 +81,8 @@ export function QuoteCalculator() {
     if (currentStep > 1) setCurrentStep(currentStep - 1)
   }
 
-  const onSubmit = async (data: QuoteFormSchema) => {
-    setIsSubmitting(true)
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    
-    // Save to localStorage
-    localStorage.setItem('quote-submission', JSON.stringify(data))
-    
-    // Confetti animation
-    confetti({
-      particleCount: 150,
-      spread: 70,
-      origin: { y: 0.6 },
-      colors: ['#f97316', '#0f172a', '#6b7280'],
-    })
-    
-    setIsSubmitting(false)
-    setIsComplete(true)
-  }
-
   // Progress percentage
   const progress = ((currentStep - 1) / (steps.length - 1)) * 100
-
-  if (isComplete) {
-    return <SuccessMessage />
-  }
 
   return (
     <section className="py-20 lg:py-32 bg-navy">
@@ -177,7 +148,10 @@ export function QuoteCalculator() {
           </div>
 
           {/* Form Content */}
-          <form onSubmit={handleSubmit(onSubmit)} className="p-8">
+          <form onSubmit={(e) => e.preventDefault()} aria-describedby="demo-form-offerte" className="p-8">
+            <p id="demo-form-offerte" className="mb-4 text-sm font-medium text-navy">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
             <AnimatePresence mode="wait">
               {currentStep === 1 && (
                 <Step1HouseType
@@ -237,20 +211,14 @@ export function QuoteCalculator() {
               ) : (
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled
+                  aria-describedby="demo-form-offerte"
                   className="flex items-center gap-2 px-8 py-3 bg-safety text-white rounded-lg font-medium hover:bg-safety-dark transition-colors disabled:opacity-50"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 size={18} className="animate-spin" />
-                      Verzenden...
-                    </>
-                  ) : (
                     <>
                       Offerte Aanvragen
                       <Check size={18} />
                     </>
-                  )}
                 </button>
               )}
             </div>
@@ -505,44 +473,5 @@ function Step4Contact({ control, errors }: { control: any; errors: any }) {
         </div>
       </div>
     </motion.div>
-  )
-}
-
-function SuccessMessage() {
-  return (
-    <section className="py-20 lg:py-32 bg-navy">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="max-w-2xl mx-auto px-6 text-center"
-      >
-        <div className="w-20 h-20 mx-auto mb-6 bg-green-500 rounded-full flex items-center justify-center">
-          <Check size={40} className="text-white" />
-        </div>
-        <h2 className="font-heading font-bold text-4xl text-white mb-4">
-          Bedankt voor uw aanvraag!
-        </h2>
-        <p className="text-white/70 text-lg mb-8">
-          We hebben uw offerte-aanvraag ontvangen. Onze specialist neemt binnen 24 uur contact met u op.
-        </p>
-        <div className="bg-white/10 rounded-xl p-6 text-left">
-          <h3 className="font-heading font-bold text-white mb-2">Wat kunt u verwachten?</h3>
-          <ul className="space-y-2 text-white/60">
-            <li className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-safety rounded-full" />
-              Binnen 24 uur eerste reactie
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-safety rounded-full" />
-              Grondige inspectie ter plaatse
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-safety rounded-full" />
-              Gedetailleerde offerte op maat
-            </li>
-          </ul>
-        </div>
-      </motion.div>
-    </section>
   )
 }

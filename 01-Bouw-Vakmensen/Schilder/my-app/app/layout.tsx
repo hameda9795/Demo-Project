@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter, Poppins } from 'next/font/google'
 import './globals.css'
-import { DemoBanner } from '@/components/DemoBanner'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { FloatingCTA, FloatingCTAMobile } from '@/components/FloatingCTA'
@@ -32,7 +31,9 @@ export default function RootLayout({
   return (
     <html lang="nl" className={`${inter.variable} ${poppins.variable}`}>
       <body className="font-inter antialiased bg-white">
-        <DemoBanner />
+        <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-gray-900 text-white">
+          Dit is een demowebsite van TechSolutionsUtrecht. Kleur & Verf Meesters is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+        </p>
         <Header />
         <main className="min-h-screen">
           {children}

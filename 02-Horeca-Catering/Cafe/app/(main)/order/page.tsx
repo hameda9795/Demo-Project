@@ -203,13 +203,18 @@ export default function OrderPage() {
         )}
 
         {/* Checkout Button */}
-        <motion.button
-          whileTap={{ scale: 0.95 }}
-          className="w-full py-4 bg-amber-500 text-white font-bold rounded-full shadow-elevated flex items-center justify-center gap-2"
-        >
-          Bestelling plaatsen
-          <ChevronRight className="w-5 h-5" />
-        </motion.button>
+        <p id="demo-form-bestelling" className="mb-4 text-sm font-medium">
+          Dit formulier is een voorbeeld en verstuurt niets.
+        </p>
+        <fieldset disabled aria-describedby="demo-form-bestelling" className="min-w-0 opacity-60">
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            className="w-full py-4 bg-amber-500 text-white font-bold rounded-full shadow-elevated flex items-center justify-center gap-2"
+          >
+            Bestelling plaatsen
+            <ChevronRight className="w-5 h-5" />
+          </motion.button>
+        </fieldset>
       </div>
 
       {/* Pickup Counter Animation (Demo) */}

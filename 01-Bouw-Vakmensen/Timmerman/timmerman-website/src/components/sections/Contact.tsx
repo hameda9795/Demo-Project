@@ -18,7 +18,6 @@ import {
   Mail, 
   Clock, 
   Send,
-  Check,
   AlertTriangle
 } from "lucide-react";
 import { CONTACT_INFO, SERVICE_AREAS } from "@/lib/data";
@@ -31,14 +30,6 @@ export function Contact() {
     message: "",
     furnitureType: "",
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Demo submission
-    setIsSubmitted(true);
-    setTimeout(() => setIsSubmitted(false), 3000);
-  };
 
   return (
     <section id="contact" className="py-24 bg-[#F5F5DC]">
@@ -96,7 +87,11 @@ export function Contact() {
               viewport={{ once: true }}
               className="lg:col-span-3"
             >
-              <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-xl">
+              <form onSubmit={(e) => e.preventDefault()} className="bg-white rounded-2xl p-8 shadow-xl">
+                <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 opacity-60">
                 <h3 className="font-playfair text-2xl font-bold text-[#3E2723] mb-6">
                   Vraag offerte aan
                 </h3>
@@ -185,25 +180,18 @@ export function Contact() {
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  disabled={isSubmitted}
                   className="btn-primary w-full flex items-center justify-center gap-2"
                 >
-                  {isSubmitted ? (
-                    <>
-                      <Check className="w-5 h-5" />
-                      <span>Verzonden!</span>
-                    </>
-                  ) : (
                     <>
                       <Send className="w-5 h-5" />
                       <span>Verstuur aanvraag</span>
                     </>
-                  )}
                 </button>
 
                 <p className="text-xs text-[#4A5568] mt-4 text-center">
                   * Demo: dit formulier verstuurt geen echte data
                 </p>
+                </fieldset>
               </form>
             </motion.div>
 

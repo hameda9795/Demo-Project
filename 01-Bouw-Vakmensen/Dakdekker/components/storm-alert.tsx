@@ -52,7 +52,7 @@ export function StormAlert() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -50, scale: 0.95 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed top-24 left-4 right-4 md:left-auto md:right-8 md:w-[480px] z-40"
+          className="fixed top-72 md:top-52 left-4 right-4 md:left-auto md:right-8 md:w-[480px] z-40"
         >
           <div className="relative bg-gradient-to-br from-emergency-red to-red-700 text-white rounded-2xl shadow-2xl overflow-hidden">
             {/* Animated Background Pattern */}

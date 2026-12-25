@@ -12,7 +12,6 @@ import {
 import { rooms } from '@/lib/data'
 
 // Demo guest credentials
-const GUEST_CREDENTIALS = { username: 'gast', password: 'gast123' }
 
 const breakfastOptions = [
   { id: 'full', label: 'Het complete ontbijt', description: 'Brood, kaas, vleeswaren, ei, fruit, yoghurt', icon: '🥐' },
@@ -24,10 +23,8 @@ const breakfastOptions = [
 export default function GuestPortalPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [loginForm, setLoginForm] = useState({ username: '', password: '' })
-  const [loginError, setLoginError] = useState('')
   const [activeTab, setActiveTab] = useState('welcome')
   const [selectedBreakfast, setSelectedBreakfast] = useState('')
-  const [messageSent, setMessageSent] = useState(false)
   const [specialRequests, setSpecialRequests] = useState('')
 
   useEffect(() => {
@@ -37,16 +34,9 @@ export default function GuestPortalPage() {
     }
   }, [])
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (loginForm.username === GUEST_CREDENTIALS.username && 
-        loginForm.password === GUEST_CREDENTIALS.password) {
-      setIsAuthenticated(true)
-      localStorage.setItem('paradijs-guest', 'authenticated')
-      setLoginError('')
-    } else {
-      setLoginError('Ongeldige inloggegevens')
-    }
+  const openDemo = () => {
+    setIsAuthenticated(true)
+    localStorage.setItem('paradijs-guest', 'authenticated')
   }
 
   const handleLogout = () => {
@@ -55,13 +45,8 @@ export default function GuestPortalPage() {
     setLoginForm({ username: '', password: '' })
   }
 
-  const handleBreakfastSubmit = () => {
-    setMessageSent(true)
-    setTimeout(() => setMessageSent(false), 3000)
-  }
-
   if (!isAuthenticated) {
-    return <GuestLogin form={loginForm} setForm={setLoginForm} onSubmit={handleLogin} error={loginError} />
+    return <GuestLogin form={loginForm} setForm={setLoginForm} onOpenDemo={openDemo} />
   }
 
   return (
@@ -133,8 +118,6 @@ export default function GuestPortalPage() {
               <BreakfastTab 
                 selected={selectedBreakfast} 
                 onSelect={setSelectedBreakfast}
-                onSubmit={handleBreakfastSubmit}
-                submitted={messageSent}
                 specialRequests={specialRequests}
                 setSpecialRequests={setSpecialRequests}
               />
@@ -159,13 +142,11 @@ export default function GuestPortalPage() {
 function GuestLogin({ 
   form, 
   setForm, 
-  onSubmit, 
-  error 
+  onOpenDemo
 }: { 
   form: { username: string; password: string }
   setForm: React.Dispatch<React.SetStateAction<{ username: string; password: string }>>
-  onSubmit: (e: React.FormEvent) => void
-  error: string 
+  onOpenDemo: () => void
 }) {
   return (
     <div className="min-h-screen bg-creamy-egg flex items-center justify-center p-4">
@@ -186,13 +167,11 @@ function GuestLogin({
           </p>
         </div>
 
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 text-red-600 rounded-xl text-sm">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={onSubmit} className="space-y-4">
+        <form onSubmit={(e) => e.preventDefault()}>
+          <p id="demo-form-login" className="mb-4 text-sm font-medium">
+            Dit formulier is een voorbeeld en verstuurt niets.
+          </p>
+          <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
           <div>
             <label className="block text-sm font-medium text-coffee-brown mb-2">
               Gebruikersnaam
@@ -223,7 +202,15 @@ function GuestLogin({
           >
             Inloggen
           </button>
+          </fieldset>
         </form>
+        <button
+          type="button"
+          onClick={onOpenDemo}
+          className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+        >
+          Demo bekijken
+        </button>
 
         <div className="mt-6 p-4 bg-creamy-egg rounded-xl">
           <p className="text-xs text-coffee-brown/60 text-center">
@@ -332,37 +319,14 @@ function WelcomeTab({ room, onBreakfastClick }: { room: typeof rooms[0], onBreak
 function BreakfastTab({ 
   selected, 
   onSelect, 
-  onSubmit, 
-  submitted,
   specialRequests,
   setSpecialRequests 
 }: { 
   selected: string
   onSelect: (id: string) => void
-  onSubmit: () => void
-  submitted: boolean
   specialRequests: string
   setSpecialRequests: (val: string) => void
 }) {
-  if (submitted) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="bg-white rounded-3xl p-8 text-center shadow-cozy"
-      >
-        <div className="w-16 h-16 bg-fresh-sage/20 rounded-full flex items-center justify-center mx-auto mb-4">
-          <Check className="w-8 h-8 text-fresh-sage" />
-        </div>
-        <h3 className="font-lora text-xl font-semibold text-coffee-brown mb-2">
-          Ontbijtkeuze opgeslagen!
-        </h3>
-        <p className="text-coffee-brown/70">
-          We zien je morgen om 9:00 voor het ontbijt. Smakelijk!
-        </p>
-      </motion.div>
-    )
-  }
 
   return (
     <div className="space-y-6">
@@ -401,27 +365,30 @@ function BreakfastTab({
           ))}
         </div>
 
-        <div className="mt-6">
-          <label className="block text-sm font-medium text-coffee-brown mb-2">
-            Speciale verzoeken
-          </label>
-          <textarea
-            value={specialRequests}
-            onChange={(e) => setSpecialRequests(e.target.value)}
-            className="w-full px-4 py-3 bg-soft-linen rounded-xl border-0 focus:ring-2 focus:ring-fresh-sage/50 resize-none"
-            rows={3}
-            placeholder="Bijv. Extra kussen, late check-out verzoek..."
-          />
-        </div>
+        <p id="demo-form-ontbijt" className="mt-6 text-sm font-medium">
+          Dit formulier is een voorbeeld en verstuurt niets.
+        </p>
+        <fieldset disabled aria-describedby="demo-form-ontbijt" className="min-w-0 opacity-60">
+          <div className="mt-6">
+            <label className="block text-sm font-medium text-coffee-brown mb-2">
+              Speciale verzoeken
+            </label>
+            <textarea
+              value={specialRequests}
+              onChange={(e) => setSpecialRequests(e.target.value)}
+              className="w-full px-4 py-3 bg-soft-linen rounded-xl border-0 focus:ring-2 focus:ring-fresh-sage/50 resize-none"
+              rows={3}
+              placeholder="Bijv. Extra kussen, late check-out verzoek..."
+            />
+          </div>
 
-        <button
-          onClick={onSubmit}
-          disabled={!selected}
-          className="w-full mt-4 py-3 bg-fresh-sage text-white font-medium rounded-xl hover:bg-fresh-sage/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-        >
-          <Check className="w-4 h-4" />
-          Bevestig keuze
-        </button>
+          <button
+            className="w-full mt-4 py-3 bg-fresh-sage text-white font-medium rounded-xl hover:bg-fresh-sage/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          >
+            <Check className="w-4 h-4" />
+            Bevestig keuze
+          </button>
+        </fieldset>
       </div>
     </div>
   )
@@ -539,35 +506,7 @@ function GuideTab() {
 // Message Tab
 function MessageTab() {
   const [message, setMessage] = useState('')
-  const [sent, setSent] = useState(false)
 
-  const handleSend = () => {
-    setSent(true)
-    setTimeout(() => {
-      setSent(false)
-      setMessage('')
-    }, 3000)
-  }
-
-  if (sent) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="bg-white rounded-3xl p-8 text-center shadow-cozy"
-      >
-        <div className="w-16 h-16 bg-fresh-sage/20 rounded-full flex items-center justify-center mx-auto mb-4">
-          <Check className="w-8 h-8 text-fresh-sage" />
-        </div>
-        <h3 className="font-lora text-xl font-semibold text-coffee-brown mb-2">
-          Bericht verstuurd!
-        </h3>
-        <p className="text-coffee-brown/70">
-          We reageren zo snel mogelijk.
-        </p>
-      </motion.div>
-    )
-  }
 
   return (
     <div className="space-y-6">
@@ -591,21 +530,24 @@ function MessageTab() {
       {/* Reply Form */}
       <div className="bg-white rounded-3xl p-6 shadow-cozy">
         <h3 className="font-medium text-coffee-brown mb-4">Stuur een bericht</h3>
-        <textarea
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          className="w-full px-4 py-3 bg-soft-linen rounded-xl border-0 focus:ring-2 focus:ring-fresh-sage/50 resize-none mb-4"
-          rows={4}
-          placeholder="Typ je bericht..."
-        />
-        <button
-          onClick={handleSend}
-          disabled={!message.trim()}
-          className="w-full py-3 bg-fresh-sage text-white font-medium rounded-xl hover:bg-fresh-sage/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-        >
-          <Send className="w-4 h-4" />
-          Verstuur bericht
-        </button>
+        <p id="demo-form-bericht" className="mb-4 text-sm font-medium">
+          Dit formulier is een voorbeeld en verstuurt niets.
+        </p>
+        <fieldset disabled aria-describedby="demo-form-bericht" className="min-w-0 opacity-60">
+          <textarea
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            className="w-full px-4 py-3 bg-soft-linen rounded-xl border-0 focus:ring-2 focus:ring-fresh-sage/50 resize-none mb-4"
+            rows={4}
+            placeholder="Typ je bericht..."
+          />
+          <button
+            className="w-full py-3 bg-fresh-sage text-white font-medium rounded-xl hover:bg-fresh-sage/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          >
+            <Send className="w-4 h-4" />
+            Verstuur bericht
+          </button>
+        </fieldset>
       </div>
     </div>
   )

@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock, Leaf, AlertTriangle } from "lucide-react";
-import { DemoBadge } from "@/components/DemoBadge";
 import { demoContact } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -11,21 +10,9 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-earth-50">
-      {/* Demo Banner */}
-      <div className="bg-red-500 text-white py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center gap-3">
-            <AlertTriangle className="w-6 h-6" />
-            <p className="font-bold">DEMO WEBSITE - Geen echte contactgegevens - Voorbeeld only</p>
-            <AlertTriangle className="w-6 h-6" />
-          </div>
-        </div>
-      </div>
-
       {/* Hero */}
       <section className="py-20 bg-gradient-to-br from-green-900 to-forest-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <DemoBadge variant="inline" />
           <h1 className="font-serif text-5xl md:text-6xl text-white mt-4 mb-6">
             Contact
           </h1>
@@ -49,7 +36,11 @@ export default function ContactPage() {
                 Vul het formulier in en we nemen binnen 24 uur contact met u op.
               </p>
 
-              <form className="space-y-6">
+              <div role="group" aria-label="Contactformulier">
+                <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-forest-700 mb-2">
@@ -139,7 +130,8 @@ export default function ContactPage() {
                   disabled>
                   Verstuur bericht (DEMO)
                 </button>
-              </form>
+                </fieldset>
+              </div>
             </div>
 
             {/* Contact Info */}
